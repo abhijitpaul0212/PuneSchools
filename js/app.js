@@ -245,7 +245,7 @@
                   </a>
                 </div>
                 <button data-open="${s.id}" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-                  Fees, Rules &amp; Reviews <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  How to Apply &amp; Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
             </article>
@@ -419,11 +419,35 @@
         </div>
 
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Class 1 Admission Criteria &amp; Process</h3>
-          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-800 leading-relaxed">
-            <span class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[10px] font-bold mb-1.5">${s.admissionBadge}</span><br/>
-            ${s.admissionCriteria}
-          </div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">How to Get Admission (Class 1 Step-by-Step)</h3>
+          ${(() => {
+            const g = getAdmissionGuide(s);
+            const stepsHtml = g.steps.map((st, idx) => `<li class="flex gap-2"><span class="w-4 h-4 rounded-full bg-sky-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span><span>${st}</span></li>`).join('');
+            const docsHtml = g.docs.map(d => `<li class="flex items-start gap-1.5"><span class="text-sky-600 font-bold">•</span><span>${d}</span></li>`).join('');
+            return `
+              <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-800 leading-relaxed space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[10px] font-bold">${s.admissionBadge}</span>
+                  <span class="text-[11px] font-semibold text-sky-900">Window: ${g.window}</span>
+                </div>
+                <p class="text-[11px] text-slate-700 bg-white/70 border border-sky-100 rounded-lg px-2.5 py-1.5"><strong class="text-slate-900">Eligibility / Rule:</strong> ${s.admissionCriteria}</p>
+                <div>
+                  <div class="text-[11px] font-bold text-sky-950 uppercase tracking-wide mb-1">Step-by-Step Process</div>
+                  <ol class="space-y-1.5 text-[11px] text-slate-800">${stepsHtml}</ol>
+                </div>
+                <div class="pt-2 border-t border-sky-200/70">
+                  <div class="text-[11px] font-bold text-sky-950 uppercase tracking-wide mb-1">Documents Checklist</div>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] text-slate-700">${docsHtml}</ul>
+                </div>
+                <div class="pt-2 border-t border-sky-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="text-[11px] text-slate-600"><strong class="text-slate-800">Contact / Tip:</strong> ${g.contact} — ${g.tip}</div>
+                  <a href="${g.applyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-sky-700 text-white hover:bg-sky-800 text-[11px] font-semibold shrink-0">
+                    Admission Portal <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+            `;
+          })()}
         </div>
 
         <div>
