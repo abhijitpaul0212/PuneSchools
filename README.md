@@ -1,4 +1,4 @@
-# Pune Class 1 School Explorer (AY 2028–29)
+# Pune School Explorer (AY 2028–29)
 
 Interactive static web dashboard comparing **51 English-medium schools** anchored around **Majestique Evolvus, Central Kharadi (near BNY), Pune**—featuring step-by-step **How to Get Admission** guides (including IAF Priority I–V & KVS online lottery), open search radius, multi-grade fee progression, Google Maps links & directions, bus availability, **collective multi-source reviews**, and **objective official records**.
 
