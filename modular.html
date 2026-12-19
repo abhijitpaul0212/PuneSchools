@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 1 Schools Near Majestique Evolvus, Central Kharadi (AY 2028–29)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-0.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span id="headerSubtitle">Majestique Evolvus, Central Kharadi (near BNY) · Open Radius · AY 2028–29</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Pune Class 1 School Explorer</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+          <button id="btnToggleShortlist" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Shortlist (<span id="headerShortlistCount">0</span>)
+          </button>
+          <button id="btnOpenCompareTab" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            <i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Compare (<span id="headerCompareCount">0</span>/4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="flex items-center gap-1 mt-3 overflow-x-auto" id="mainTabs">
+        <button data-tab="directory" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-400 text-white flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> Directory
+        </button>
+        <button data-tab="analytics" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Fee & Distance Charts
+        </button>
+        <button data-tab="compare" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-4 h-4"></i> Compare Matrix
+        </button>
+        <button data-tab="timeline" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> KV / Defence, Rules &amp; Notes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Prominent Top Location Filter Bar -->
+  <section class="bg-white border-b border-slate-200 shadow-sm sticky top-[106px] sm:top-[108px] z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto custom-scroll">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 whitespace-nowrap mr-1 inline-flex items-center gap-1">
+        <i data-lucide="navigation" class="w-3.5 h-3.5 text-indigo-600"></i> Location:
+      </span>
+      <div id="locationBar" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Matching Schools</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiCount" class="text-2xl font-bold text-slate-900">0</span>
+          <span class="text-xs text-slate-400">of <span id="kpiTotal">48</span></span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Median Annual Fee</div>
+        <div id="kpiMedian" class="mt-1 text-2xl font-bold text-indigo-600">—</div>
+        <div id="kpiEscalationLabel" class="text-[11px] text-slate-400 mt-0.5">+15% buffer</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">KV / Defence Schools</div>
+        <div id="kpiDefence" class="mt-1 text-2xl font-bold text-emerald-700">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Subsidized CBSE options</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Bus Available</div>
+        <div id="kpiBus" class="mt-1 text-2xl font-bold text-sky-600">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Confirmed / listed</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
+        <div class="text-xs font-medium text-slate-500">Shortlisted</div>
+        <div id="kpiShortlist" class="mt-1 text-2xl font-bold text-amber-500">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Saved locally</div>
+      </div>
+    </section>
+
+    <!-- Filter Panel -->
+    <section id="filterPanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+          <h2 class="text-sm font-bold text-slate-900">Filter by Budget, Board, School Type, Admission &amp; Growth</h2>
+        </div>
+        <button id="btnResetFilters" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 self-start sm:self-auto">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset all
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3.5">
+        <div>
+          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">Search name, review, feature</label>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input id="searchInput" type="text" placeholder="e.g. KV, lottery, swimming..." class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="categorySelect" class="block text-xs font-semibold text-slate-600 mb-1">School Category</label>
+          <select id="categorySelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All (Private + KV + Defence)</option>
+            <option value="Private">Private Unaided / International</option>
+            <option value="KV">Kendriya Vidyalaya (Central Govt)</option>
+            <option value="Defence">Defence (Air Force / Army Public)</option>
+          </select>
+        </div>
+        <div>
+          <label for="admissionSelect" class="block text-xs font-semibold text-slate-600 mb-1">Class 1 Admission Mode</label>
+          <select id="admissionSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Any admission mode</option>
+            <option value="lottery">Lottery / Lucky Draw</option>
+            <option value="fcfs">First-Come First-Served (FCFS)</option>
+            <option value="priority">KV / Defence Priority Quota</option>
+            <option value="assessment">Interaction / Assessment</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortSelect" class="block text-xs font-semibold text-slate-600 mb-1">Sort by</label>
+          <select id="sortSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="dist_asc">Distance (Nearest first)</option>
+            <option value="fee_asc">Annual Fee (Low to High)</option>
+            <option value="fee_desc">Annual Fee (High to Low)</option>
+            <option value="rating_desc">Parent Rating (High to Low)</option>
+            <option value="str_asc">Student–Teacher Ratio (Lowest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4 pt-3.5 border-t border-slate-100">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="budgetRange" class="text-xs font-semibold text-slate-600">Max Annual Fee</label>
+            <span id="budgetReadout" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Any Fee</span>
+          </div>
+          <input id="budgetRange" type="range" min="10000" max="1500000" step="10000" value="1500000" class="w-full cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="distanceRange" class="text-xs font-semibold text-slate-600">Search Radius (Open)</label>
+            <span id="distanceReadout" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">No limit (All)</span>
+          </div>
+          <input id="distanceRange" type="range" min="1" max="30" step="0.5" value="30" class="w-full cursor-pointer" />
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <button type="button" data-dist-preset="5" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">5 km</button>
+            <button type="button" data-dist-preset="10" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">10 km</button>
+            <button type="button" data-dist-preset="15" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">15 km</button>
+            <button type="button" data-dist-preset="20" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">20 km</button>
+            <button type="button" data-dist-preset="999" class="dist-preset chip-active px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 transition">No limit</button>
+          </div>
+        </div>
+        <div>
+          <label for="escalationSelect" class="block text-xs font-semibold text-slate-600 mb-1">2028–29 Fee Escalation</label>
+          <select id="escalationSelect" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="0">0% — Published base fees</option>
+            <option value="12">+12% — Conservative projection</option>
+            <option value="15" selected>+15% — Typical 2-yr cycle</option>
+            <option value="20">+20% — High-buffer planning</option>
+          </select>
+        </div>
+        <div>
+          <label for="busSelect" class="block text-xs font-semibold text-slate-600 mb-1">School Bus / Transport</label>
+          <select id="busSelect" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Any status</option>
+            <option value="AVAILABLE">Bus available (any route)</option>
+            <option value="KHARADI">Serves Kharadi / Evolvus / BNY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3 mt-3.5 pt-3.5 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600 mr-1">Board:</span>
+          <button data-board="ALL" type="button" class="board-chip chip-active px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 transition">All</button>
+          <button data-board="CBSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">CBSE</button>
+          <button data-board="ICSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">ICSE</button>
+          <button data-board="IB" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">IB</button>
+          <button data-board="IGCSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">IGCSE</button>
+          <button data-board="SSC" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">SSC</button>
+        </div>
+        <div class="hidden lg:block w-px h-5 bg-slate-200"></div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600 mr-1">Growth:</span>
+          <button data-tag="sports" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Sports / Swim</button>
+          <button data-tag="lowstr" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Low STR (≤22)</button>
+          <button data-tag="stem" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">STEM / Robotics</button>
+          <button data-tag="arts" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Arts / Holistic</button>
+          <button data-tag="daycare" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Daycare</button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="chkHideUnverifiedFee" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
+          Hide schools without published Class 1 fee
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button id="btnViewCards" type="button" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-medium text-xs">Cards</button>
+          <button id="btnViewTable" type="button" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium text-xs">Table</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DIRECTORY -->
+    <section id="tab-directory" class="tab-panel">
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <h3 class="text-base font-semibold text-slate-800">No schools match these filters</h3>
+        <p class="text-sm text-slate-500 mt-1">Try widening your location, budget, or admission mode.</p>
+        <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-500">Reset Filters</button>
+      </div>
+      <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="tableContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm table-wrap">
+        <table class="w-full text-left border-collapse min-w-[920px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3 px-3 w-12">Pick</th>
+              <th class="py-3 px-3">School &amp; Location</th>
+              <th class="py-3 px-2">Dist.</th>
+              <th class="py-3 px-2">Board</th>
+              <th class="py-3 px-2">Admission</th>
+              <th class="py-3 px-2 text-right">Annual Fee</th>
+              <th class="py-3 px-2 text-center">Rating</th>
+              <th class="py-3 px-2">Bus</th>
+              <th class="py-3 px-3 text-right">Links / Info</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-900">Distance vs. Projected Annual Fee</h3>
+          <p class="text-xs text-slate-500 mb-3">Bubble colors represent primary board (filtered live)</p>
+          <div class="relative h-80"><canvas id="scatterChart"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-900">Board Breakdown</h3>
+          <p class="text-xs text-slate-500 mb-3">Filtered schools by primary board</p>
+          <div class="relative h-80"><canvas id="boardChart"></canvas></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="text-sm font-bold text-slate-900">Annual Recurring Fee Ranking (Lowest 25 with Published Fees)</h3>
+        <p class="text-xs text-slate-500 mb-3">Includes subsidized KVs &amp; Defence schools at the left</p>
+        <div class="relative h-96"><canvas id="barChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPARE MATRIX -->
+    <section id="tab-compare" class="tab-panel hidden">
+      <div id="compareEmpty" class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <i data-lucide="columns-3" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <h3 class="text-base font-semibold text-slate-800">Select up to 4 schools to compare side by side</h3>
+        <p class="text-sm text-slate-500 mt-1">Check the "Compare" box on any school card or table row.</p>
+        <button id="btnGoDirectory" type="button" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-500">Go to Directory</button>
+      </div>
+      <div id="compareTableWrap" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm table-wrap">
+        <table id="compareTable" class="w-full text-left border-collapse min-w-[700px]"></table>
+      </div>
+    </section>
+
+    <!-- TAB 4: KV / DEFENCE, RULES & NOTES -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="shield" class="w-5 h-5 text-emerald-600"></i> KV &amp; Defence Admission Priority Rules</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+            <li><strong>Kendriya Vidyalayas (All 5 within 10 km):</strong> Class 1 capped at 40/section. <strong>25% RTE lottery</strong> (neighbourhood draw), 15% SC, 7.5% ST, 27% OBC-NCL. Civil/Defence priority: Cat 1 (Central Govt/Ex-servicemen) → Cat 2 (Central PSUs) → Cat 3 (State Govt) → Cat 4 (State PSUs) → Cat 5 (Private/Civilians — very low odds at Defence KVs like 9 BRD &amp; AFS Lohegaon). Age: <strong>6 to &lt;8 yrs as on 31 Mar</strong>.</li>
+            <li><strong>Air Force Schools (Chandan Nagar &amp; Viman Nagar):</strong> Priority I (Serving/deceased IAF) → Priority II (AFS/MES/DSC/NPF staff) → Priority III (Retired IAF; serving Army/Navy) → Priority IV (IAF grandchildren) → Priority V (Civilians, vacancy only).</li>
+            <li><strong>Army Public Schools (AWES):</strong> Priority 1 (Serving Army) → Priority 2 (Ex-Army pensioners) → Priority 3+ (Defence civilians / other forces / Civilians strictly on vacancy).</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="indian-rupee" class="w-5 h-5 text-indigo-600"></i> Uniform KVS Fee Structure (All Classes)</h3>
+          <div class="table-wrap">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead><tr class="bg-slate-50 border-b"><th class="py-1.5 px-2">Stage</th><th class="py-1.5 px-2">Tuition/mo</th><th class="py-1.5 px-2">VVN/mo</th><th class="py-1.5 px-2">Comp/mo</th><th class="py-1.5 px-2 text-right">Annual</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-1.5 px-2 font-medium">Class I–II</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹0</td><td class="px-2 text-right font-bold">₹6,000</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class III–VIII</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹100</td><td class="px-2 text-right font-bold">₹7,200</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class IX–X (Boys)</td><td class="px-2">₹200</td><td class="px-2">₹500</td><td class="px-2">₹100</td><td class="px-2 text-right font-bold">₹9,600</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class XI–XII Sci (Boys)</td><td class="px-2">₹400</td><td class="px-2">₹500</td><td class="px-2">₹100–150</td><td class="px-2 text-right font-bold">₹12,000–12,600</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">All Girls (I–XII)</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹0–150</td><td class="px-2 text-right font-bold">₹6,000–7,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">One-time admission: ₹25. Official exemptions apply for SC/ST, BPL, and Single Girl Child (VI–XII) if not claiming CEA reimbursement.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Maharashtra Age Cut-Off GR (15 Oct 2026)</h3>
+          <p class="text-xs text-slate-600 mb-2">Phased transition from 31 Dec to <strong>30 June</strong> cut-off:</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2027–28 Nursery:</strong> 3 yrs by 30 Jun 2027</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2028–29 Jr. KG:</strong> 4 yrs by 30 Jun 2028</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2029–30 Sr. KG:</strong> 5 yrs by 30 Jun 2029</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong>2030–31 Class 1:</strong> 6 yrs by 30 Jun 2030</div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">Note: Kids promoted from recognized Sr. KG are exempt from being held back. Most private school forms open Sept–Dec 2027 for AY 2028–29.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Extended Radius (&gt;10 km) &amp; Bus Notes</h3>
+          <p class="text-xs text-slate-600 mb-2">Top schools beyond 10 km are now <strong>searchable directly in the directory</strong> using the open radius slider or <strong>No limit</strong> button. Major campuses promoted: Lexicon Intl Wagholi, Sanskriti Wagholi, CP Goenka Wagholi, Wellington College Intl (15 km bus radius), and St. Mary's Camp.</p>
+          <p class="text-[11px] font-semibold text-slate-700 mb-1">Additional &gt;10 km schools (confirm BNY / Evolvus bus stop directly):</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+            <li>• Mount Litera Zee, Kesnand (~10.2 km)</li>
+            <li>• APS Khadki / Kirkee (~10.9 km)</li>
+            <li>• APS 2 Wanowrie (~11.4 km)</li>
+            <li>• APS Dighi (~12.9 km) / KV RHE (~13.6 km)</li>
+            <li>• Hutchings High School, Camp (~12.7 km)</li>
+            <li>• Mar Theophilus / Mt. St. Patrick (~11.0 km)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Drawer Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex justify-end drawer-backdrop">
+    <div id="detailOverlay" class="flex-1"></div>
+    <div class="w-full max-w-2xl bg-white h-full overflow-y-auto custom-scroll shadow-2xl border-l border-slate-200 flex flex-col">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-start justify-between gap-3 z-10">
+        <div class="min-w-0">
+          <div id="modalCorridor" class="text-[11px] font-bold text-indigo-600 uppercase tracking-wide"></div>
+          <h2 id="modalTitle" class="text-lg font-bold text-slate-900 mt-0.5 leading-snug"></h2>
+          <div id="modalSub" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button id="btnCloseModal" type="button" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalContent" class="p-5 space-y-5 flex-1"></div>
+      <div class="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <a id="modalWebsiteBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Website
+          </a>
+          <a id="modalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalShortlistBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-100"></button>
+          <button id="modalCompareBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script src="data/schools.js"></script>
+  <script src="data/reviews.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

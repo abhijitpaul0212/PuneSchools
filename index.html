@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 1 Schools Near Majestique Evolvus, Central Kharadi (AY 2028–29)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    input[type="range"] { accent-color: #4f46e5; }
+    .chip-active { background-color: #4f46e5 !important; color: #ffffff !important; border-color: #4f46e5 !important; }
+    .loc-active { background-color: #0f172a !important; color: #ffffff !important; border-color: #0f172a !important; }
+    .drawer-backdrop { background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3.5 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-0.5">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span id="headerSubtitle">Majestique Evolvus, Central Kharadi (near BNY) · Open Radius · AY 2028–29</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Pune Class 1 School Explorer</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+          <button id="btnToggleShortlist" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium border border-slate-700 transition">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Shortlist (<span id="headerShortlistCount">0</span>)
+          </button>
+          <button id="btnOpenCompareTab" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            <i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Compare (<span id="headerCompareCount">0</span>/4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="flex items-center gap-1 mt-3 overflow-x-auto" id="mainTabs">
+        <button data-tab="directory" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-400 text-white flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i> Directory
+        </button>
+        <button data-tab="analytics" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Fee & Distance Charts
+        </button>
+        <button data-tab="compare" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-4 h-4"></i> Compare Matrix
+        </button>
+        <button data-tab="timeline" type="button" class="tab-btn whitespace-nowrap px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> KV / Defence, Rules &amp; Notes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Prominent Top Location Filter Bar -->
+  <section class="bg-white border-b border-slate-200 shadow-sm sticky top-[106px] sm:top-[108px] z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto custom-scroll">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 whitespace-nowrap mr-1 inline-flex items-center gap-1">
+        <i data-lucide="navigation" class="w-3.5 h-3.5 text-indigo-600"></i> Location:
+      </span>
+      <div id="locationBar" class="flex items-center gap-1.5 whitespace-nowrap"></div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Matching Schools</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiCount" class="text-2xl font-bold text-slate-900">0</span>
+          <span class="text-xs text-slate-400">of <span id="kpiTotal">48</span></span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Median Annual Fee</div>
+        <div id="kpiMedian" class="mt-1 text-2xl font-bold text-indigo-600">—</div>
+        <div id="kpiEscalationLabel" class="text-[11px] text-slate-400 mt-0.5">+15% buffer</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">KV / Defence Schools</div>
+        <div id="kpiDefence" class="mt-1 text-2xl font-bold text-emerald-700">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Subsidized CBSE options</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">Bus Available</div>
+        <div id="kpiBus" class="mt-1 text-2xl font-bold text-sky-600">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Confirmed / listed</div>
+      </div>
+      <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm col-span-2 lg:col-span-1">
+        <div class="text-xs font-medium text-slate-500">Shortlisted</div>
+        <div id="kpiShortlist" class="mt-1 text-2xl font-bold text-amber-500">0</div>
+        <div class="text-[11px] text-slate-400 mt-0.5">Saved locally</div>
+      </div>
+    </section>
+
+    <!-- Filter Panel -->
+    <section id="filterPanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-indigo-600"></i>
+          <h2 class="text-sm font-bold text-slate-900">Filter by Budget, Board, School Type, Admission &amp; Growth</h2>
+        </div>
+        <button id="btnResetFilters" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1 self-start sm:self-auto">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset all
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3.5">
+        <div>
+          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">Search name, review, feature</label>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input id="searchInput" type="text" placeholder="e.g. KV, lottery, swimming..." class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="categorySelect" class="block text-xs font-semibold text-slate-600 mb-1">School Category</label>
+          <select id="categorySelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All (Private + KV + Defence)</option>
+            <option value="Private">Private Unaided / International</option>
+            <option value="KV">Kendriya Vidyalaya (Central Govt)</option>
+            <option value="Defence">Defence (Air Force / Army Public)</option>
+          </select>
+        </div>
+        <div>
+          <label for="admissionSelect" class="block text-xs font-semibold text-slate-600 mb-1">Class 1 Admission Mode</label>
+          <select id="admissionSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Any admission mode</option>
+            <option value="lottery">Lottery / Lucky Draw</option>
+            <option value="fcfs">First-Come First-Served (FCFS)</option>
+            <option value="priority">KV / Defence Priority Quota</option>
+            <option value="assessment">Interaction / Assessment</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortSelect" class="block text-xs font-semibold text-slate-600 mb-1">Sort by</label>
+          <select id="sortSelect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="dist_asc">Distance (Nearest first)</option>
+            <option value="fee_asc">Annual Fee (Low to High)</option>
+            <option value="fee_desc">Annual Fee (High to Low)</option>
+            <option value="rating_desc">Parent Rating (High to Low)</option>
+            <option value="str_asc">Student–Teacher Ratio (Lowest)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4 pt-3.5 border-t border-slate-100">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="budgetRange" class="text-xs font-semibold text-slate-600">Max Annual Fee</label>
+            <span id="budgetReadout" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Any Fee</span>
+          </div>
+          <input id="budgetRange" type="range" min="10000" max="1500000" step="10000" value="1500000" class="w-full cursor-pointer" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="distanceRange" class="text-xs font-semibold text-slate-600">Search Radius (Open)</label>
+            <span id="distanceReadout" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">No limit (All)</span>
+          </div>
+          <input id="distanceRange" type="range" min="1" max="30" step="0.5" value="30" class="w-full cursor-pointer" />
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <button type="button" data-dist-preset="5" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">5 km</button>
+            <button type="button" data-dist-preset="10" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">10 km</button>
+            <button type="button" data-dist-preset="15" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">15 km</button>
+            <button type="button" data-dist-preset="20" class="dist-preset px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50">20 km</button>
+            <button type="button" data-dist-preset="999" class="dist-preset chip-active px-1.5 py-0.5 text-[10px] font-semibold rounded border border-slate-200 transition">No limit</button>
+          </div>
+        </div>
+        <div>
+          <label for="escalationSelect" class="block text-xs font-semibold text-slate-600 mb-1">2028–29 Fee Escalation</label>
+          <select id="escalationSelect" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="0">0% — Published base fees</option>
+            <option value="12">+12% — Conservative projection</option>
+            <option value="15" selected>+15% — Typical 2-yr cycle</option>
+            <option value="20">+20% — High-buffer planning</option>
+          </select>
+        </div>
+        <div>
+          <label for="busSelect" class="block text-xs font-semibold text-slate-600 mb-1">School Bus / Transport</label>
+          <select id="busSelect" class="w-full px-3 py-1.5 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Any status</option>
+            <option value="AVAILABLE">Bus available (any route)</option>
+            <option value="KHARADI">Serves Kharadi / Evolvus / BNY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center gap-3 mt-3.5 pt-3.5 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600 mr-1">Board:</span>
+          <button data-board="ALL" type="button" class="board-chip chip-active px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 transition">All</button>
+          <button data-board="CBSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">CBSE</button>
+          <button data-board="ICSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">ICSE</button>
+          <button data-board="IB" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">IB</button>
+          <button data-board="IGCSE" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">IGCSE</button>
+          <button data-board="SSC" type="button" class="board-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">SSC</button>
+        </div>
+        <div class="hidden lg:block w-px h-5 bg-slate-200"></div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-600 mr-1">Growth:</span>
+          <button data-tag="sports" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Sports / Swim</button>
+          <button data-tag="lowstr" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Low STR (≤22)</button>
+          <button data-tag="stem" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">STEM / Robotics</button>
+          <button data-tag="arts" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Arts / Holistic</button>
+          <button data-tag="daycare" type="button" class="tag-chip px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">Daycare</button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="chkHideUnverifiedFee" type="checkbox" class="rounded border-slate-300 text-indigo-600" />
+          Hide schools without published Class 1 fee
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button id="btnViewCards" type="button" class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-medium text-xs">Cards</button>
+          <button id="btnViewTable" type="button" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium text-xs">Table</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: DIRECTORY -->
+    <section id="tab-directory" class="tab-panel">
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <h3 class="text-base font-semibold text-slate-800">No schools match these filters</h3>
+        <p class="text-sm text-slate-500 mt-1">Try widening your location, budget, or admission mode.</p>
+        <button id="btnEmptyReset" type="button" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-500">Reset Filters</button>
+      </div>
+      <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      <div id="tableContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm table-wrap">
+        <table class="w-full text-left border-collapse min-w-[920px]">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3 px-3 w-12">Pick</th>
+              <th class="py-3 px-3">School &amp; Location</th>
+              <th class="py-3 px-2">Dist.</th>
+              <th class="py-3 px-2">Board</th>
+              <th class="py-3 px-2">Admission</th>
+              <th class="py-3 px-2 text-right">Annual Fee</th>
+              <th class="py-3 px-2 text-center">Rating</th>
+              <th class="py-3 px-2">Bus</th>
+              <th class="py-3 px-3 text-right">Links / Info</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-900">Distance vs. Projected Annual Fee</h3>
+          <p class="text-xs text-slate-500 mb-3">Bubble colors represent primary board (filtered live)</p>
+          <div class="relative h-80"><canvas id="scatterChart"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-slate-900">Board Breakdown</h3>
+          <p class="text-xs text-slate-500 mb-3">Filtered schools by primary board</p>
+          <div class="relative h-80"><canvas id="boardChart"></canvas></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="text-sm font-bold text-slate-900">Annual Recurring Fee Ranking (Lowest 25 with Published Fees)</h3>
+        <p class="text-xs text-slate-500 mb-3">Includes subsidized KVs &amp; Defence schools at the left</p>
+        <div class="relative h-96"><canvas id="barChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPARE MATRIX -->
+    <section id="tab-compare" class="tab-panel hidden">
+      <div id="compareEmpty" class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <i data-lucide="columns-3" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
+        <h3 class="text-base font-semibold text-slate-800">Select up to 4 schools to compare side by side</h3>
+        <p class="text-sm text-slate-500 mt-1">Check the "Compare" box on any school card or table row.</p>
+        <button id="btnGoDirectory" type="button" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-500">Go to Directory</button>
+      </div>
+      <div id="compareTableWrap" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm table-wrap">
+        <table id="compareTable" class="w-full text-left border-collapse min-w-[700px]"></table>
+      </div>
+    </section>
+
+    <!-- TAB 4: KV / DEFENCE, RULES & NOTES -->
+    <section id="tab-timeline" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="shield" class="w-5 h-5 text-emerald-600"></i> KV &amp; Defence Admission Priority Rules</h3>
+          <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+            <li><strong>Kendriya Vidyalayas (All 5 within 10 km):</strong> Class 1 capped at 40/section. <strong>25% RTE lottery</strong> (neighbourhood draw), 15% SC, 7.5% ST, 27% OBC-NCL. Civil/Defence priority: Cat 1 (Central Govt/Ex-servicemen) → Cat 2 (Central PSUs) → Cat 3 (State Govt) → Cat 4 (State PSUs) → Cat 5 (Private/Civilians — very low odds at Defence KVs like 9 BRD &amp; AFS Lohegaon). Age: <strong>6 to &lt;8 yrs as on 31 Mar</strong>.</li>
+            <li><strong>Air Force Schools (Chandan Nagar &amp; Viman Nagar):</strong> Priority I (Serving/deceased IAF) → Priority II (AFS/MES/DSC/NPF staff) → Priority III (Retired IAF; serving Army/Navy) → Priority IV (IAF grandchildren) → Priority V (Civilians, vacancy only).</li>
+            <li><strong>Army Public Schools (AWES):</strong> Priority 1 (Serving Army) → Priority 2 (Ex-Army pensioners) → Priority 3+ (Defence civilians / other forces / Civilians strictly on vacancy).</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="indian-rupee" class="w-5 h-5 text-indigo-600"></i> Uniform KVS Fee Structure (All Classes)</h3>
+          <div class="table-wrap">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead><tr class="bg-slate-50 border-b"><th class="py-1.5 px-2">Stage</th><th class="py-1.5 px-2">Tuition/mo</th><th class="py-1.5 px-2">VVN/mo</th><th class="py-1.5 px-2">Comp/mo</th><th class="py-1.5 px-2 text-right">Annual</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="py-1.5 px-2 font-medium">Class I–II</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹0</td><td class="px-2 text-right font-bold">₹6,000</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class III–VIII</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹100</td><td class="px-2 text-right font-bold">₹7,200</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class IX–X (Boys)</td><td class="px-2">₹200</td><td class="px-2">₹500</td><td class="px-2">₹100</td><td class="px-2 text-right font-bold">₹9,600</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">Class XI–XII Sci (Boys)</td><td class="px-2">₹400</td><td class="px-2">₹500</td><td class="px-2">₹100–150</td><td class="px-2 text-right font-bold">₹12,000–12,600</td></tr>
+                <tr><td class="py-1.5 px-2 font-medium">All Girls (I–XII)</td><td class="px-2">₹0</td><td class="px-2">₹500</td><td class="px-2">₹0–150</td><td class="px-2 text-right font-bold">₹6,000–7,800</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">One-time admission: ₹25. Official exemptions apply for SC/ST, BPL, and Single Girl Child (VI–XII) if not claiming CEA reimbursement.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Maharashtra Age Cut-Off GR (15 Oct 2026)</h3>
+          <p class="text-xs text-slate-600 mb-2">Phased transition from 31 Dec to <strong>30 June</strong> cut-off:</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2027–28 Nursery:</strong> 3 yrs by 30 Jun 2027</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2028–29 Jr. KG:</strong> 4 yrs by 30 Jun 2028</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border"><strong>2029–30 Sr. KG:</strong> 5 yrs by 30 Jun 2029</div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><strong>2030–31 Class 1:</strong> 6 yrs by 30 Jun 2030</div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">Note: Kids promoted from recognized Sr. KG are exempt from being held back. Most private school forms open Sept–Dec 2027 for AY 2028–29.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Extended Radius (&gt;10 km) &amp; Bus Notes</h3>
+          <p class="text-xs text-slate-600 mb-2">Top schools beyond 10 km are now <strong>searchable directly in the directory</strong> using the open radius slider or <strong>No limit</strong> button. Major campuses promoted: Lexicon Intl Wagholi, Sanskriti Wagholi, CP Goenka Wagholi, Wellington College Intl (15 km bus radius), and St. Mary's Camp.</p>
+          <p class="text-[11px] font-semibold text-slate-700 mb-1">Additional &gt;10 km schools (confirm BNY / Evolvus bus stop directly):</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+            <li>• Mount Litera Zee, Kesnand (~10.2 km)</li>
+            <li>• APS Khadki / Kirkee (~10.9 km)</li>
+            <li>• APS 2 Wanowrie (~11.4 km)</li>
+            <li>• APS Dighi (~12.9 km) / KV RHE (~13.6 km)</li>
+            <li>• Hutchings High School, Camp (~12.7 km)</li>
+            <li>• Mar Theophilus / Mt. St. Patrick (~11.0 km)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Drawer Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex justify-end drawer-backdrop">
+    <div id="detailOverlay" class="flex-1"></div>
+    <div class="w-full max-w-2xl bg-white h-full overflow-y-auto custom-scroll shadow-2xl border-l border-slate-200 flex flex-col">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-start justify-between gap-3 z-10">
+        <div class="min-w-0">
+          <div id="modalCorridor" class="text-[11px] font-bold text-indigo-600 uppercase tracking-wide"></div>
+          <h2 id="modalTitle" class="text-lg font-bold text-slate-900 mt-0.5 leading-snug"></h2>
+          <div id="modalSub" class="text-xs text-slate-500 mt-0.5"></div>
+        </div>
+        <button id="btnCloseModal" type="button" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalContent" class="p-5 space-y-5 flex-1"></div>
+      <div class="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <a id="modalWebsiteBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> Website
+          </a>
+          <a id="modalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalShortlistBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-100"></button>
+          <button id="modalCompareBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const LOCATIONS = [
+      'ALL', 'Kharadi', 'Upper Kharadi', 'Chandan Nagar', 'Keshav Nagar', 'Mundhwa',
+      'Viman Nagar', 'Wadgaon Sheri', 'Kalyani Nagar', 'Magarpatta', 'Hadapsar',
+      'Manjari', 'Tingre Nagar', 'Lohegaon', 'Wagholi / Kesnand', 'Camp / Yerawada'
+    ];
+
+    const SCHOOLS = [
+      // --- CENTRAL KHARADI ---
+      {
+        id: 'eon-gyanankur', name: 'EON Gyanankur English School', location: 'Kharadi',
+        locality: 'Rakshak Nagar, Kharadi', distance: 0.6, category: 'Private', boards: ['CBSE'],
+        website: 'https://pdeaeonschool.edu.in/', feeYear: '2024–26', annualFee: 81000, annualFeeDisplay: '₹81,000',
+        firstYearTotal: 81000, feeLocked: false, refundableDeposit: 0, str: 25, strText: '25:1',
+        busStatus: 'available', busText: 'Bus routes published on site (confirm exact stop & annual slab).',
+        admissionMode: 'assessment', admissionBadge: 'Age + Std Rules',
+        admissionCriteria: 'Strict age rule (as on 30 Sep): Std I = 6 completed to 7 yrs. No lottery/sibling/RTE details published online.',
+        rating: 4.3, ratingSource: 'Justdial (48)',
+        reviewPros: 'Supportive/expert faculty, clean & disciplined campus, parents returning for 2nd child.',
+        reviewCons: 'Fee perceived high relative to limited extracurriculars; some complaints about late private vans & missing attendants.',
+        tags: ['sports', 'stem'],
+        feeProgression: [
+          ['Pre-Primary', '₹55,000 – ₹60,100/yr'],
+          ['Class 1', '₹81,000/yr (₹6,750/mo)'],
+          ['Class 2–3', '₹81,200 – ₹81,300/yr'],
+          ['Upper Grades', '₹85,000 – ₹85,200/yr (top ₹7.5K/mo)']
+        ],
+        breakdown: [
+          ['Tuition / Composite (Class 1)', '₹81,000 / yr'],
+          ['One-time Admission', 'Not publicly itemized'],
+          ['Exclusions', 'Transport, uniform, books, exam fees']
+        ],
+        highlights: 'PDEA-backed CBSE school (Nursery–12) just 0.6 km from Evolvus. Science/computer labs, cricket, kho-kho, kabaddi, chess, karate/Half Kudo.',
+        sources: [
+          { label: 'Official Site', url: 'https://pdeaeonschool.edu.in/admission/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/eon-gyanankur-english-school-kharadi-pune/fees-structure' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Eon-Gyanankur-School-Rakshak-Nagar-Kharadi/020PXX20-XX20-130716141403-J1E5_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'euroschool-kharadi', name: 'EuroSchool Kharadi', location: 'Kharadi',
+        locality: 'Near EON Free Zone, Opp. Barclays, Kharadi', distance: 1.2, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.euroschoolindia.com/best-schools-in-pune/cbse-kharadi/', feeYear: '2026–28', annualFee: 137990, annualFeeDisplay: '₹1,37,990',
+        firstYearTotal: 178990, feeLocked: false, refundableDeposit: 0, str: 22, strText: '22:1',
+        busStatus: 'kharadi', busText: 'Yes — covers Kharadi IT Park & nearby areas (limited routes into deeper Wagholi).',
+        admissionMode: 'fcfs', admissionBadge: 'FCFS / Test',
+        admissionCriteria: 'FCFS subject to seats (Edustoke); SchoolScout notes form → written/oral test → parent interaction → doc check. Form ₹750.',
+        rating: 4.5, ratingSource: 'Google (880)',
+        reviewPros: 'Strong campus infra, robotics/science labs, sports coaches, happy kids for nearby IT families.',
+        reviewCons: 'Reddit parents call it costly ("₹1.68L + ₹40K adm"), question academic depth & teacher consistency, no sibling discount.',
+        tags: ['sports', 'lowstr', 'stem', 'arts', 'daycare'],
+        feeProgression: [
+          ['Class 1–4', '₹1,37,990/yr (₹11,499/mo)'],
+          ['Class 5–7', '₹1,59,940/yr (₹13,328/mo)'],
+          ['Class 8', '₹1,63,050/yr (₹13,588/mo)'],
+          ['Reddit Parent Quote (Nov 2026)', '₹1,67,960/yr + ₹40K adm']
+        ],
+        breakdown: [
+          ['Form / Application Fee', '₹750 (₹1,000 noted by Reddit)'],
+          ['Tuition / Annual (Class 1–4)', '₹1,37,990 / yr'],
+          ['Admission (est. Nov 2026)', '~₹40,000 (verify directly)']
+        ],
+        highlights: 'Swimming pool, skating rink, robotics & science labs, theatre, daycare/post-school care, STR 22:1.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.euroschoolindia.com/best-schools-in-pune/cbse-kharadi/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/euroschool-kharadi-pune/fees-structure' },
+          { label: 'Reddit Discussion', url: 'https://www.reddit.com/r/pune/comments/1y42cmh/need_honest_reviews_schools_in_wagholi_kharadi/' }
+        ]
+      },
+      {
+        id: 'kothari-kharadi', name: 'Kothari International School', location: 'Kharadi',
+        locality: 'Fountain Road, Kharadi', distance: 1.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://kispune.com/fee-structure/', feeYear: '2025–27', annualFee: 165540, annualFeeDisplay: '₹1,65,540',
+        firstYearTotal: 266040, feeLocked: false, refundableDeposit: 30000, str: 22, strText: '22:1',
+        busStatus: 'kharadi', busText: 'Yes — GPS-tracked buses covering Kharadi (transport form online).',
+        admissionMode: 'assessment', admissionBadge: 'Test + Interaction',
+        admissionCriteria: 'Form → written test → parent interaction → oral test → doc check. Original TC mandatory. Sibling discount: 25% Facility, 10% Tuition & Caution. Opens ~Dec.',
+        rating: 4.6, ratingSource: 'Google (729)',
+        reviewPros: 'Strong infra/AC classrooms, counselling dept, AI/financial literacy, new principal reportedly improving standards.',
+        reviewCons: 'Recurring Reddit complaints about extra-charge monetization and formerly rude admin; verify actual AI/coding hours.',
+        tags: ['sports', 'lowstr', 'stem', 'arts', 'daycare'],
+        feeProgression: [
+          ['Nursery', '₹1,14,240/yr'],
+          ['K1–K2', '₹1,38,000/yr'],
+          ['Class 1–5', '₹1,65,540/yr (+15% in 2027–29)'],
+          ['Class 6–12', '₹1,74,264/yr (+15% in 2027–29)']
+        ],
+        breakdown: [
+          ['Reg + Admission (one-time)', '₹2,000 + ₹13,500'],
+          ['Facility Fee (one-time)', '₹55,000 (non-ref)'],
+          ['Caution Money (refundable)', '₹30,000'],
+          ['Tuition + Term Fee (Class 1–5)', '₹1,41,900 + ₹23,640 = ₹1,65,540'],
+          ['Discount', '5% off if paid annually by 30 Apr']
+        ],
+        highlights: '2.82-acre campus (est. 2016), Pre-Nursery–12, STR 22:1, AC smart classes, indoor sports, cricket, football, karate, daycare.',
+        sources: [
+          { label: 'Official Fee PDF', url: 'https://kispune.com/wp-content/uploads/2026/07/Fee-Structure-2025-2027-30-July-2026.pdf' },
+          { label: 'SchoolScout', url: 'https://myschoolscout.in/school/kothari-international-school-kharadi-pune' },
+          { label: 'Pune Mirror Guide', url: 'https://punemirror.com/pune-guides/educations/pune-schools/kothari-international-school-kharadi-pune-mirror-school-intelligence-2027/' }
+        ]
+      },
+      {
+        id: 'victorious-kidss', name: 'Victorious Kidss Educares', location: 'Kharadi',
+        locality: 'Fountain Road, off Nagar Rd, Kharadi', distance: 1.5, category: 'Private', boards: ['IB'],
+        website: 'https://victoriouskidsseducares.org/admission.php', feeYear: '2026–27', annualFee: 258072, annualFeeDisplay: '₹2.58L–₹3.24L',
+        firstYearTotal: 333072, feeLocked: false, refundableDeposit: 51000, str: 15, strText: '15:1',
+        busStatus: 'kharadi', busText: 'Yes — covers Kharadi & East Pune routes (exact fee unpublished).',
+        admissionMode: 'assessment', admissionBadge: 'Readiness Assess.',
+        admissionCriteria: 'Enquiry → campus tour → leadership meeting → readiness assessment (9am–1pm) → doc check → non-refundable confirmation payment. No lottery/RTE listed.',
+        rating: 4.2, ratingSource: 'Justdial (351)',
+        reviewPros: 'IB + Vedanta philosophy, warm nurturing environment, 37,500 sq ft indoor stadium, 9,600 sq ft library.',
+        reviewCons: 'Mixed older reviews (YellowSlate 3.2/5) criticizing academic rigor and leadership attitude toward parents/staff.',
+        tags: ['sports', 'lowstr', 'arts'],
+        feeProgression: [
+          ['Toddler / Nursery', '₹1.60L – ₹1.64L/yr'],
+          ['LKG / UKG', '₹2.20L – ₹2.25L/yr'],
+          ['Class 1–5', '₹2.58L → ₹2.9L → ₹3.2L → ₹3.4L → ₹3.6L'],
+          ['Class 6–10', '₹4.4L → ₹4.5L → ₹4.7L → ₹4.8L → ₹5.5L'],
+          ['Class 11–12 (IB DP)', '₹7.50L/yr (+₹78K caution + ₹42K adm)']
+        ],
+        breakdown: [
+          ['Admission Fee (one-time)', '₹24,000 (Ezyschooling; ₹6K on UniApply)'],
+          ['Caution Deposit (refundable)', '₹51,000 (₹33K on UniApply)'],
+          ['Class 1 Recurring', '₹2,58,072/yr (Ezyschooling) – ₹3,24,072 (UniApply)']
+        ],
+        highlights: 'Full IB continuum (PYP/MYP/DP) + Vedanta, massive indoor stadium, small class caps (15–20 students).',
+        sources: [
+          { label: 'Official Admissions', url: 'https://victoriouskidsseducares.org/admission.php' },
+          { label: 'SchoolScout Fees', url: 'https://myschoolscout.in/school/victorious-kidss-educares-kharadi-pune/fees-structure' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Victorious-Kidss-Educares-Near-Eon-IT-Park-Tulja-Bhawani-Nagar-Kharadi/020PXX20-XX20-120605175048-A4P7_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'orchids-kharadi', name: 'Orchids The International School (Kharadi)', location: 'Kharadi',
+        locality: 'Behind IT Tower, Rakshak Nagar, Kharadi', distance: 1.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.orchidsinternationalschool.com/pune-branches', feeYear: '2026–27', annualFee: 140000, annualFeeDisplay: '₹98K–₹1.75L',
+        firstYearTotal: 151300, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'kharadi', busText: 'Yes — confirm pickup & annual fee with campus.',
+        admissionMode: 'assessment', admissionBadge: 'Interaction',
+        admissionCriteria: 'Enquiry → application → campus visit → interaction/assessment → document submission. No lottery/RTE listed.',
+        rating: 2.1, ratingSource: 'Google (7)',
+        reviewPros: 'Standardized robotics, coding, chess, astronomy & sports modules.',
+        reviewCons: 'Major red flag: sharp low local ratings (2.1/5 Google Kharadi; 2.8/5 Justdial) citing 50% refund retention & affiliation complaints.',
+        tags: ['stem', 'arts'],
+        feeProgression: [
+          ['Pre-Nursery – UKG (chain)', '₹1,10,000/yr'],
+          ['Grade 1–2 (chain)', '₹1,40,000/yr'],
+          ['Grade 3–5 (chain)', '₹1,45,000/yr'],
+          ['Grade 6–8 (chain)', '₹1,60,000/yr'],
+          ['Grade 9–10 (chain)', '₹1,80,000/yr']
+        ],
+        breakdown: [
+          ['Application + Admission', '₹1,300 + ₹10,000 (aggregator)'],
+          ['Tuition Range', '₹98,000 – ₹1,75,000 / yr']
+        ],
+        highlights: 'Est. 2021 right behind IT Tower in Rakshak Nagar (Nursery–Class 9). Verify affiliation & faculty closely before applying.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.orchidsinternationalschool.com/fee-structure' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Orchids-The-International-School-Behind-It-Tower-Rakshak-Nagar-Mahadev-Nagar-Vadgaon-Sheri/020PXX20-XX20-220125081649-W2M8_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'pdea-kharadi', name: "PDEA's Sharadabai Pawar EMS", location: 'Kharadi',
+        locality: 'Near Zensar IT Park, Kharadi', distance: 1.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://pdeaspschool.edu.in/', feeYear: '2026–28', annualFee: 56600, annualFeeDisplay: '₹42.9K–₹57.4K',
+        firstYearTotal: 57350, feeLocked: false, refundableDeposit: 0, str: 37, strText: '37:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'assessment', admissionBadge: 'Age Rules',
+        admissionCriteria: 'Strict age rule (as on 30 Sep): Std I = 6 completed to 7 yrs. No lottery/RTE details published online.',
+        rating: 4.6, ratingSource: 'Justdial (48)',
+        reviewPros: 'Caring approachable teachers, pleasant atmosphere, strong value for money, YellowSlate 4.9/5 (150).',
+        reviewCons: 'High 37:1 student–teacher ratio (Justdial); verify CBSE affiliation status in person.',
+        tags: [],
+        feeProgression: [
+          ['Nursery / LKG / UKG', '₹49,500 / ₹60,000 / ₹50,060'],
+          ['Class 1–4', '₹56,600 – ₹57,400/yr'],
+          ['Class 5', '₹61,000/yr'],
+          ['Class 6–7', '₹45,000 – ₹45,150/yr (verify dip)'],
+          ['Class 8–10', '₹90,000 – ₹1,02,000/yr'],
+          ['Class 11–12', '₹86,000 – ₹1,20,000/yr']
+        ],
+        breakdown: [
+          ['One-time Fee', '₹750 listed on some grades'],
+          ['Class 1 Recurring', '₹56,600/yr (Ezyschooling) – ₹42.9K base (Justdial)']
+        ],
+        highlights: 'Affordable PDEA trust school right beside Zensar IT Park (Nursery–12).',
+        sources: [
+          { label: 'Official Site', url: 'https://pdeaspschool.edu.in/admission/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/pdea-english-medium-school-kharadi-pune' },
+          { label: 'YellowSlate Reviews', url: 'https://yellowslate.com/pune/pdeas-shardabai-pawarsp-english-medium-school-kharadi-reviews' }
+        ]
+      },
+      {
+        id: 'silver-bell-tree', name: 'Silver Bell Tree School', location: 'Kharadi',
+        locality: 'Opp. More Store, near Zensar IT Park, Kharadi', distance: 1.7, category: 'Private', boards: ['CBSE'],
+        website: 'http://www.silverbelltreeschool.com/', feeYear: '2026–27', annualFee: 32000, annualFeeDisplay: '₹32K–₹45K',
+        firstYearTotal: 32000, feeLocked: false, refundableDeposit: 0, str: 20, strText: '20:1',
+        busStatus: 'available', busText: 'Bus listed on SchoolScout (fee & stops not published).',
+        admissionMode: 'assessment', admissionBadge: 'Test + Interaction',
+        admissionCriteria: 'Form → written test → parent interaction → oral test → doc check. No lottery/RTE details published.',
+        rating: 4.6, ratingSource: 'Google (97)',
+        reviewPros: 'Homely environment, hardworking/caring teachers, small personalized feel.',
+        reviewCons: 'Cramped/outdated spaces, limited amenities, rude admin feedback during admission queries.',
+        tags: ['lowstr', 'arts', 'daycare'],
+        feeProgression: [
+          ['Pre-Nursery – Class 10', '₹32,000/yr listed flat (est. band ₹32K–₹45K/yr)']
+        ],
+        breakdown: [
+          ['Recurring Fee', '₹32,000 – ₹45,000/yr (Ezyschooling; verify live)']
+        ],
+        highlights: 'Low-fee CBSE option near Zensar IT Park with daycare, smart classes, Wi-Fi & art.',
+        sources: [
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/silver-bell-tree-school-kharadi-pune' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Silver-Bell-Tree-School-Opposite-More-Store-Red-Chillies-Restaurant-Kharadi/020PXX20-XX20-160208151616-U3V4_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'marathon-kharadi', name: 'Marathon International School', location: 'Kharadi',
+        locality: 'Tukaram Nagar, Kharadi', distance: 2.3, category: 'Private', boards: ['CBSE', 'SSC'],
+        website: 'https://www.marathoninternationalschoolspune.com/', feeYear: '2026–27', annualFee: 45000, annualFeeDisplay: '₹45,000 (CBSE)',
+        firstYearTotal: 45000, feeLocked: true, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'unverified', busText: 'Not published online.',
+        admissionMode: 'fcfs', admissionBadge: 'Zero Adm. Fee',
+        admissionCriteria: 'Markets "No Donation, No Admission Fee, No Exam Fee, No fee change till 12th." Walk-in/online enquiry.',
+        rating: 4.5, ratingSource: 'Google (210)',
+        reviewPros: 'Very affordable all-in fees, weekly tests, disciplined principal, active annual functions.',
+        reviewCons: 'Critical Justdial reviews allege high intake volume, hygiene/security issues & CBSE/SSC students mixed in classes.',
+        tags: [],
+        feeProgression: [
+          ['Nursery – Sr. KG', '₹30,500/yr'],
+          ['Class 1–2 (SSC)', '₹32,000/yr'],
+          ['Class 1–5 (CBSE)', '₹45,000/yr ("locked till 12th" claimed)']
+        ],
+        breakdown: [
+          ['CBSE Class 1–5', '₹45,000 / yr'],
+          ['Admission Fee', '₹0 marketed on official site']
+        ],
+        highlights: 'Budget K–12 CBSE & SSC option inside Kharadi with strong affordability.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.marathoninternationalschoolspune.com/' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Marathon-International-School-and-Junior-College-Near-Reliance-Mall-Kharadi/020PXX20-XX20-190510175609-P6F6_BZDET' }
+        ]
+      },
+
+      // --- CHANDAN NAGAR (INCL. KV & DEFENCE) ---
+      {
+        id: 'kv3-9brd', name: 'PM SHRI KV No. 3 (9 BRD, AFS Pune)', location: 'Chandan Nagar',
+        locality: '9 BRD, Air Force Station, Chandan Nagar', distance: 2.7, category: 'KV', boards: ['CBSE'],
+        website: 'https://no3pune.kvs.ac.in/en/', feeYear: '2026–27 (Official)', annualFee: 6000, annualFeeDisplay: '₹6,000/yr',
+        firstYearTotal: 6025, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'No official KV bus. Parents use private vans/autos (some pick up at Kharadi Bypass).',
+        admissionMode: 'priority', admissionBadge: 'KV Lottery / Priority',
+        admissionCriteria: '25% RTE neighbourhood lottery + SC/ST/OBC-NCL + KVS Priority 1–5 (Central Govt/Ex-servicemen → Private Cat 5). Age: 6 to <8 yrs as on 31 Mar. Capped 40/section.',
+        rating: 4.3, ratingSource: 'SchoolMyKids (92)',
+        reviewPros: 'Ultra-subsidized fees, disciplined secure Air Force campus, supportive teachers, good sports/cultural exposure.',
+        reviewCons: 'No school buses; very low admission odds for private-sector civilians (Cat 5) at 9 BRD.',
+        tags: ['sports'],
+        feeProgression: [
+          ['Class 1–2', '₹6,000/yr (VVN ₹500/mo; Tuition ₹0)'],
+          ['Class 3–8', '₹7,200/yr (+₹100/mo comp)'],
+          ['Class 9–10 (Boys / Girls)', '₹9,600 / ₹7,200/yr'],
+          ['Class 11–12 Sci (Boys / Girls)', '₹12,000–₹12,600 / ₹7,200–₹7,800/yr']
+        ],
+        breakdown: [
+          ['Admission Fee (one-time)', '₹25 (re-adm ₹100)'],
+          ['Tuition (Class 1)', '₹0'],
+          ['VVN (Vidyalaya Vikas Nidhi)', '₹500 / mo (₹6,000/yr)'],
+          ['Exemptions', 'SC/ST, BPL, Girls (tuition), SGC (VI–XII) if no CEA']
+        ],
+        highlights: 'Nearest Central Govt PM SHRI Kendriya Vidyalaya to Majestique Evolvus (2.7 km / 7 min). CBSE affiliation 1100034, est. 1984.',
+        sources: [
+          { label: 'Official Website', url: 'https://no3pune.kvs.ac.in/en/fee-structure/' },
+          { label: 'KVS Guidelines', url: 'https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/03/2026031831.pdf' },
+          { label: 'SchoolMyKids', url: 'https://www.schoolmykids.com/school/kendriya-vidyalaya-9brd-af-pune-pune-pune-maharashtra-s10014634' }
+        ]
+      },
+      {
+        id: 'afs-chandan-nagar', name: 'Air Force School, Chandan Nagar (9 BRD)', location: 'Chandan Nagar',
+        locality: '9 BRD, Air Force Station, Chandan Nagar', distance: 2.9, category: 'Defence', boards: ['CBSE'],
+        website: 'https://afscn.edu.in/', feeYear: '2026–27 (Official)', annualFee: 57244, annualFeeDisplay: '₹38.4K–₹57.2K',
+        firstYearTotal: 65178, feeLocked: false, refundableDeposit: 3967, str: 19, strText: '19:1',
+        busStatus: 'unverified', busText: 'No official Kharadi bus verified (2.9 km / 8 min from Evolvus).',
+        admissionMode: 'priority', admissionBadge: 'IAF Priority I–V',
+        admissionCriteria: 'Priority I (Serving IAF) → II (AFS/MES/DSC/NPF) → III (Retd IAF / Army / Navy) → IV (IAF grandchildren) → V (Civilians, vacancy only).',
+        rating: 4.4, ratingSource: 'UniApply / Edustoke',
+        reviewPros: '9-acre green campus, STR 19:1, 100% board exam pass rate, NCC, Scouts & Guides, Robotics lab, Vedic Maths.',
+        reviewCons: 'Civilian admission depends strictly on leftover vacancies; verify website quarterly fee typos directly.',
+        tags: ['sports', 'lowstr', 'stem'],
+        feeProgression: [
+          ['LKG–V (Off / Airmen / Civ)', '₹47,752 / ₹44,584 / ₹57,244/yr'],
+          ['VI–VIII (Off / Airmen / Civ)', '₹54,064 / ₹51,076 / ₹63,376/yr'],
+          ['IX–XII (Off / Airmen / Civ)', '₹63,376 / ₹57,244 / ₹72,868/yr']
+        ],
+        breakdown: [
+          ['Adm + Ref. Caution (Civilian)', '₹3,967 + ₹3,967 = ₹7,934'],
+          ['Annual Charges (Civilian)', '₹7,240 (Dev/Exam/Lib/Act/Sports)'],
+          ['Quarterly Tuition+Lab+E-Learn', '₹12,501 × 4 = ₹50,004/yr']
+        ],
+        highlights: 'Est. 1965 on 9-acre 9 BRD campus, very low STR (19:1) and strong discipline/academics just 2.9 km away.',
+        sources: [
+          { label: 'Official Fee Page', url: 'https://afscn.edu.in/disclosure/fee-structure/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/admissions/cbse-school-admission-in-chandan-nagar-pune' }
+        ]
+      },
+      {
+        id: 'new-wisdom', name: 'New Wisdom International School', location: 'Chandan Nagar',
+        locality: 'Eknath Pathare Wasti, Chandan Nagar', distance: 2.7, category: 'Private', boards: ['CBSE'],
+        website: 'https://newwisdomschool.com/', feeYear: '2026–27', annualFee: 33000, annualFeeDisplay: '₹33,000',
+        firstYearTotal: 33000, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'unverified', busText: 'Private vans only; complaints about upfront annual van fees.',
+        admissionMode: 'fcfs', admissionBadge: 'Online Form',
+        admissionCriteria: 'Online registration form on school website; no lottery/RTE details published.',
+        rating: 4.1, ratingSource: 'Justdial (158)',
+        reviewPros: 'Hardworking/caring teachers, personal attention, focused on core academics.',
+        reviewCons: 'No outdoor sports ground; private van driver fee complaints & unresponsive management noted.',
+        tags: [],
+        feeProgression: [
+          ['UKG', '₹26,000/yr'],
+          ['Class 1–5', '₹33,000/yr (₹2,750/mo)'],
+          ['Class 6–7+', '₹45,000/yr (₹3,750/mo)']
+        ],
+        breakdown: [
+          ['Class 1–5 Recurring', '₹33,000 / yr']
+        ],
+        highlights: 'Budget CBSE option in Chandan Nagar near Kharadi.',
+        sources: [
+          { label: 'Official Site', url: 'https://newwisdomschool.com/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/new-wisdom-international-school-chandan-nagar-pune/fees-structure' }
+        ]
+      },
+
+      // --- UPPER KHARADI / WAGHOLI EDGE ---
+      {
+        id: 'podar-wagholi', name: 'Podar International School (Upper Kharadi)', location: 'Upper Kharadi',
+        locality: 'Ubale Nagar, Upper Kharadi Main Rd', distance: 2.6, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.podareducation.org/school/wagholi', feeYear: '2027–28', annualFee: 69600, annualFeeDisplay: '₹69,600',
+        firstYearTotal: 75400, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'kharadi', busText: 'Yes — official transport routes cover Upper Kharadi & Kharadi.',
+        admissionMode: 'fcfs', admissionBadge: 'FCFS',
+        admissionCriteria: 'Official FAQ: First-come, first-served (FCFS) subject to seat availability. Easy inter-branch Podar transfers.',
+        rating: 4.2, ratingSource: 'Google (404)',
+        reviewPros: 'Structured CBSE curriculum, good hygiene/discipline, caring teachers, far cheaper than Hadapsar branch.',
+        reviewCons: 'Justdial (4.1/5, 604) notes bus/transport admin hassles and occasional rude staff feedback.',
+        tags: ['stem', 'arts'],
+        feeProgression: [
+          ['Nursery', '₹61,300/yr (+₹4,650 adm)'],
+          ['LKG / UKG', '₹67,300/yr (+₹5,150 adm)'],
+          ['Class 1–4', '₹69,600/yr (+₹5,800 adm)'],
+          ['Class 5–10', '₹75,600/yr (+₹6,300 adm)']
+        ],
+        breakdown: [
+          ['Admission Fee (one-time)', '₹5,800'],
+          ['Tuition (Class 1–4)', '₹69,600 / yr (₹5,800/mo)']
+        ],
+        highlights: 'Fast 8-minute commute from Evolvus (west of Wagholi bottlenecks), Innovation Lab, thematic learning.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.podareducation.org/school/wagholi' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/podar-international-school-wagholi-pune' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Podar-International-School-Wagholi/020PXX20-XX20-130123151750-W6W5_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'wellington-college', name: 'Wellington College International Pune', location: 'Upper Kharadi',
+        locality: 'Near Gera Commerzone, Upper Kharadi / Wagholi', distance: 3.0, category: 'Private', boards: ['IB', 'IGCSE'],
+        website: 'https://pune.wellingtoncollege.in/admissions/process', feeYear: '2026–27', annualFee: 720000, annualFeeDisplay: '₹5.35L–₹7.20L',
+        firstYearTotal: 885000, feeLocked: false, refundableDeposit: 50000, str: null, strText: 'N/A',
+        busStatus: 'available', busText: 'Yes — distance-based term/annual bus rates (bustransport@wellingtoncollege.in).',
+        admissionMode: 'assessment', admissionBadge: 'Rolling Assess.',
+        admissionCriteria: 'Rolling: Enquiry → tour → reg fee → character & readiness assessment → decision in 10 working days. Scholarships up to 100%.',
+        rating: 4.4, ratingSource: 'Edoovi (Infra 4.7)',
+        reviewPros: 'UK heritage brand (est. 1853), lush riverfront campus, strong pastoral house system & facilities (4.5/5).',
+        reviewCons: 'Newer campus with low mature parent-review volume on Justdial/Reddit; confirm exact Year 1 booklet fee directly.',
+        tags: ['sports', 'arts', 'lowstr'],
+        feeProgression: [
+          ['IB PYP & MYP (Edustoke)', '₹7,20,000/yr (+₹1L adm + ₹15K app + ₹50K sec)'],
+          ['IB DP (Class 11–12)', '₹18,50,000/yr (+₹2.5L adm + ₹2.5L sec)']
+        ],
+        breakdown: [
+          ['App + Adm + Ref. Deposit', '₹15K + ₹1L–₹2.5L + ₹50K–₹2.5L (verify Yr 1)'],
+          ['Sibling Discount', '5% (1st), 10% (2nd/3rd) on tuition']
+        ],
+        highlights: 'Ultra-premium British international school just 10 mins from Evolvus.',
+        sources: [
+          { label: 'Official Admissions', url: 'https://pune.wellingtoncollege.in/admissions/process' },
+          { label: 'Edustoke', url: 'https://www.edustoke.com/pune/wellington-college-international-pune-wagholi' }
+        ]
+      },
+      {
+        id: 'dhole-patil', name: 'Dhole Patil School for Excellence', location: 'Upper Kharadi',
+        locality: 'Dhole Patil College Rd, Kharadi–Wagholi border', distance: 3.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://dpse.edu.in/', feeYear: '2026–27 (Official)', annualFee: 83650, annualFeeDisplay: '₹83,650',
+        firstYearTotal: 93650, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'kharadi', busText: 'Yes — GPS-tracked buses covering Kharadi (limited after-school transport noted).',
+        admissionMode: 'assessment', admissionBadge: 'Interaction',
+        admissionCriteria: 'Online enquiry → campus visit → Principal/Coordinator interaction → docs + fee. Merit & sports scholarships; RTE cert on MPD.',
+        rating: 4.4, ratingSource: 'Justdial (242)',
+        reviewPros: 'Strong sports/indigenous games, clean 10,000 sq m campus, smartboards, MUN/leadership, 100% Class X pass (2024–26).',
+        reviewCons: 'Recent 1-star Justdial feedback cites inconsistent teaching/parent connection and ₹10K advance refund frustration.',
+        tags: ['sports', 'stem'],
+        feeProgression: [
+          ['Class 1–10 (Official PDF)', '₹83,650/yr (Year 1: ₹93,650)'],
+          ['Class 11–12 Science', '₹85,000/yr (Year 1: ₹95,000)'],
+          ['Class 11–12 Commerce', '₹75,000/yr (Year 1: ₹85,000)']
+        ],
+        breakdown: [
+          ['Admission Fee (one-time)', '₹10,000'],
+          ['Annual Recurring (Class 1–10)', '₹83,650 / yr (₹6,971/mo)']
+        ],
+        highlights: '60 classrooms, 6 labs, 1,272 sq m library, dedicated special educator & counsellor.',
+        sources: [
+          { label: 'Official Fee PDF', url: 'https://dpse.edu.in/wp-content/uploads/2026/05/Fee-Structure-2026-27-1.docx.pdf' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Dhole-Patil-School-For-Excellence-Near-Eon-It-Park-Wagholi/020PXX20-XX20-171206141140-W2A6_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'oxford-world', name: 'Oxford World School', location: 'Upper Kharadi',
+        locality: 'Opp. Panchshil Towers, Kharadi Annex', distance: 3.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://oxfordworldschool.com/', feeYear: '2026–28 (Official)', annualFee: 88550, annualFeeDisplay: '₹88,550',
+        firstYearTotal: 88550, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'available', busText: 'Yes — transport billed separately.',
+        admissionMode: 'fcfs', admissionBadge: 'Online Form',
+        admissionCriteria: 'Online form & payment (ongoing Jul 2026–Mar 2027 cycle). No lottery/RTE details surfaced.',
+        rating: 4.7, ratingSource: 'YellowSlate (140)',
+        reviewPros: 'Clean campus, strong cultural/creative activities, supportive teachers, transparent E-PTA fee PDF.',
+        reviewCons: 'Justdial (4.2/5, 119) flags poor approach road, faculty turnover, rude admin & expensive XSEED book kits (~₹10K).',
+        tags: [],
+        feeProgression: [
+          ['Nursery – UKG', '₹79,350/yr'],
+          ['Class 1–8', '₹88,550/yr'],
+          ['Class 9–10', '₹1,07,525/yr']
+        ],
+        breakdown: [
+          ['Tuition + Term + Other (Gr 1–8)', '₹70,840 + ₹5,313 + ₹12,397 = ₹88,550'],
+          ['Exclusions', 'Book kit, uniform, transport, annual day']
+        ],
+        highlights: 'Transparent E-PTA approved fee structure under Maharashtra Fee Regulation Act; 8:30 AM–3:00 PM schedule.',
+        sources: [
+          { label: 'Official Fee PDF', url: 'http://owsworldschool.com/wp-content/uploads/2025/11/Fee-Structure-2026-27.pdf' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Oxford-World-School-Opposite-to-Panchshil-Towers-Kharadi/020PXX20-XX20-170307123137-A5P9_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'cp-goenka-wagholi', name: 'CP Goenka International School', location: 'Upper Kharadi',
+        locality: 'Ubale Nagar, Pune–Nagar Rd, Wagholi', distance: 5.0, category: 'Private', boards: ['IGCSE', 'CBSE', 'ICSE'],
+        website: 'https://www.cpgoenkainternationalschool.com/international-school-in-pune/', feeYear: '2027–28', annualFee: 181000, annualFeeDisplay: '₹1,81,000',
+        firstYearTotal: 206750, feeLocked: false, refundableDeposit: 0, str: 15, strText: '15:1',
+        busStatus: 'kharadi', busText: 'Yes — explicitly lists daily bus routes covering Kharadi, Kalyani Nagar, Viman Nagar & Hadapsar.',
+        admissionMode: 'assessment', admissionBadge: 'Scholarships',
+        admissionCriteria: 'Merit/achievement scholarships available. Specific Class 1 lottery/sibling/RTE rules not published online.',
+        rating: 4.3, ratingSource: 'Justdial (220)',
+        reviewPros: 'Supportive faculty, organized classrooms, safe campus, swimming pool, skating, karate & gym.',
+        reviewCons: 'Complaints of high fees, limited outdoor sports (Reddit), strict term-fee retention on early withdrawal.',
+        tags: ['sports', 'lowstr', 'arts'],
+        feeProgression: [
+          ['Nursery / UKG', '₹1,15,000 / ₹1,25,000/yr'],
+          ['Class 1–4', '₹1,81,000/yr (₹15,083/mo)'],
+          ['Class 5–7', '₹1,96,000/yr'],
+          ['Class 8 / 9 / 10', '₹2,11,000 / ₹2,26,000 / ₹2,11,000'],
+          ['Class 11–12', '₹2,35,000/yr']
+        ],
+        breakdown: [
+          ['Reg + Admission (one-time)', '₹750 + ₹25,000'],
+          ['Class 1–4 Recurring', '₹1,81,000 / yr']
+        ],
+        highlights: 'Co-ed Nursery–12 with STR ~15:1; confirm exact active board affiliation for Class 1.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.cpgoenkainternationalschool.com/international-school-in-pune/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/cp-goenka-international-school-wagholi-pune' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/C-P-Goenka-International-School-Kalyani-Nagar-Behind-Shree-Hospital-Khandve-Nagar-Wagholi/020PXX20-XX20-131203143212-Z8F4_BZDET/reviews' }
+        ]
+      },
+
+      // --- KESHAV NAGAR & MUNDHWA ---
+      {
+        id: 'orbis-tos1', name: 'The Orbis School (TOS 1)', location: 'Keshav Nagar',
+        locality: 'Keshav Nagar, Mundhwa', distance: 4.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.theorbisschool.com/cbse-school-admission-process-pune', feeYear: '2026–28', annualFee: 119650, annualFeeDisplay: '₹1,19,650',
+        firstYearTotal: 249610, feeLocked: false, refundableDeposit: 120000, str: 24, strText: '24:1',
+        busStatus: 'available', busText: 'Yes — dedicated transport dept, GPS bus tracking (2 installments/yr).',
+        admissionMode: 'assessment', admissionBadge: 'Coordinator Int.',
+        admissionCriteria: 'Enquiry → campus visit → Registration Form → interaction with Academic Coordinator → shortlisted offer. Age: Class 1 = 6 yrs as on 31 Dec. No lottery published.',
+        rating: 4.4, ratingSource: 'SchoolScout',
+        reviewPros: 'Balanced CBSE academics, robotics/science labs, GPS tracking, strong sports & extracurricular breadth.',
+        reviewCons: 'Reddit parent comment notes perceived quality dip recently; heavy Mundhwa/Keshavnagar bridge traffic.',
+        tags: ['sports', 'arts', 'stem'],
+        feeProgression: [
+          ['Playgroup / Nursery', '₹50,600 – ₹95,000/yr'],
+          ['Class 1–4', '₹1,10,000 – ₹1,19,650/yr'],
+          ['Class 5–8', '₹1,19,700 – ₹1,20,000/yr'],
+          ['Class 9–10', '₹1,21,050 – ₹1,60,000/yr'],
+          ['Class 11–12 Sci / Com', '₹1.35L–₹1.60L / ₹80K–₹96K/yr']
+        ],
+        breakdown: [
+          ['Admission + Ref. Caution', '₹9,960 + ₹1,20,000 (verify TOS 1 schedule)'],
+          ['Tuition + PTA (Class 1)', '₹1,19,600 + ₹50 = ₹1,19,650/yr']
+        ],
+        highlights: 'East Pune CBSE flagship (est. 2010), full K–12 continuity, E-PTA governance, eNACH payments.',
+        sources: [
+          { label: 'Official Fee Page', url: 'https://www.theorbisschool.com/keshav-nagar-pune/cbse-school-fee-structure' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/the-orbis-school-keshav-nagar-pune' }
+        ]
+      },
+      {
+        id: 'orbis-tos2', name: 'The Orbis School (TOS 2)', location: 'Mundhwa',
+        locality: 'Mundhwa–Manjari Rd, Keshav Nagar', distance: 4.8, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.theorbisschool.com/mundhwa-pune/cbse-school-fee-structure', feeYear: '2026–27', annualFee: null, annualFeeDisplay: 'Pending PDF',
+        firstYearTotal: null, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'available', busText: 'Shared Orbis transport framework (verify stops/fees).',
+        admissionMode: 'assessment', admissionBadge: 'Coordinator Int.',
+        admissionCriteria: 'Same Orbis selection flow: tour → registration → Academic Coordinator interaction → offer. 5-yr Class 1 fee links posted on site.',
+        rating: 4.3, ratingSource: 'Orbis Group',
+        reviewPros: 'Sister campus to TOS 1 with identical E-PTA governance and K–12 CBSE pathway.',
+        reviewCons: 'Exact Class 1 PDF figures not indexed publicly—download directly from portal.',
+        tags: ['sports', 'arts'],
+        feeProgression: [
+          ['Pre-Primary 2026–27', '₹50K adm + ₹57,264–₹1,05,395/yr'],
+          ['Class 1–12', 'Published behind direct PDF download']
+        ],
+        breakdown: [
+          ['Class 1 Official PDF', 'Request at school office / official portal']
+        ],
+        highlights: 'Sister campus to TOS 1 offering full CBSE continuity near Mundhwa–Manjari Rd.',
+        sources: [
+          { label: 'Official Fee Page', url: 'https://www.theorbisschool.com/mundhwa-pune/cbse-school-fee-structure' }
+        ]
+      },
+
+      // --- VIMAN NAGAR ---
+      {
+        id: 'symbiosis-intl', name: 'Symbiosis International School', location: 'Viman Nagar',
+        locality: 'Ishanya Campus, Viman Nagar', distance: 6.0, category: 'Private', boards: ['IB', 'IGCSE'],
+        website: 'https://www.symbiosisinternationalschool.net/fee-details', feeYear: '2025–26 (Official)', annualFee: 440000, annualFeeDisplay: '₹4,40,000',
+        firstYearTotal: 580000, feeLocked: false, refundableDeposit: 50000, str: 30, strText: '30:1',
+        busStatus: 'available', busText: 'Yes — 3rd-party bus vendor (transport@sis.ac.in).',
+        admissionMode: 'assessment', admissionBadge: 'Test + Interaction',
+        admissionCriteria: 'Form → readiness check/written test → parent interaction → doc verification. No lottery/RTE listed.',
+        rating: 4.0, ratingSource: 'Justdial (389)',
+        reviewPros: 'Full IB continuum + IGCSE, strong university placements, Symbiosis backing, visual arts, theatre & SEN support.',
+        reviewCons: 'Harsh Justdial/YellowSlate (2.7/5) complaints cite peer culture/bullying, MYP teacher turnover & cafeteria hygiene.',
+        tags: ['sports', 'arts', 'stem'],
+        feeProgression: [
+          ['EY1 / EYP2 / EYP3', '₹1.95L / ₹1.72L / ₹1.57L/yr'],
+          ['PYP 1–5 (Class 1–5)', '₹4,40,000/yr (2×₹2.20L)'],
+          ['MYP 1–3 & IGCSE (6–10)', '₹4,70,000/yr (2×₹2.35L)'],
+          ['IBDP 1–2 (Class 11–12)', '₹7,70,000/yr (2×₹3.85L)']
+        ],
+        breakdown: [
+          ['Reg + Adm (one-time)', '₹15,000 + ₹75,000'],
+          ['Security Deposit (refundable)', '₹50,000'],
+          ['PYP-1 Tuition + Term', '₹3,77,200 + ₹62,800 = ₹4,40,000/yr']
+        ],
+        highlights: 'Premier IB/IGCSE campus with strong global university counseling & half-fee SEN track.',
+        sources: [
+          { label: 'Official Fee Page', url: 'https://www.symbiosisinternationalschool.net/fee-details' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Symbiosis-International-School-Lunkad-Goldcoast-Viman-Nagar/020PXX20-XX20-170901131522-G7V8_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'afs-viman-nagar', name: 'Air Force School, Viman Nagar', location: 'Viman Nagar',
+        locality: '213, Air Force Campus, Viman Nagar', distance: 6.1, category: 'Defence', boards: ['CBSE'],
+        website: 'https://www.airforceschoolpune.ac.in/', feeYear: '2026–27 (Official)', annualFee: 52292, annualFeeDisplay: '₹35.6K–₹52.3K',
+        firstYearTotal: 59862, feeLocked: false, refundableDeposit: 3785, str: 23, strText: '23:1',
+        busStatus: 'unverified', busText: 'No official Kharadi bus route verified online.',
+        admissionMode: 'priority', admissionBadge: 'IAF Priority I–II',
+        admissionCriteria: 'Education Code Priorities I–V. Historically Class I restricted to Priority I & II (Serving IAF/AFS/MES staff) unless vacant. Forms open Jan–Feb.',
+        rating: 4.2, ratingSource: 'Justdial (321)',
+        reviewPros: 'Ultra-affordable CBSE school with strong discipline, STR 23:1, convenient 17-min Nagar Rd drive.',
+        reviewCons: 'Recent r/pune (Aug 2026) calls it an "ok option, academically not so great record"; tough civilian entry.',
+        tags: ['sports'],
+        feeProgression: [
+          ['I–V (Off / Airmen / Civ)', '₹43,730 / ₹40,949 / ₹52,292/yr'],
+          ['VI–VII (Off / Civ)', '₹49,231 / ₹57,698/yr'],
+          ['IX–XII Sci (Off / Civ)', '₹57,921 / ₹66,577/yr']
+        ],
+        breakdown: [
+          ['Adm + Ref. Caution (Civilian)', '₹3,785 + ₹3,785 = ₹7,570'],
+          ['Annual Charges', '₹5,672 (Dev/Act/Sports/Exam)'],
+          ['Monthly Tuition + E-Learn', '₹3,785×12 + ₹100×12 = ₹46,620']
+        ],
+        highlights: 'Established IAF CBSE campus (code 34034) with high value and discipline.',
+        sources: [
+          { label: 'Official Fee PDF', url: 'https://www.airforceschoolpune.ac.in/admin/downloads/1461552415fees_new.pdf' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Air-Force-School-Viman-Nagar/020P5021746_BZDET' }
+        ]
+      },
+      {
+        id: 'rosary-viman-nagar', name: 'The Rosary School', location: 'Viman Nagar',
+        locality: 'Viman Nagar', distance: 6.0, category: 'Private', boards: ['SSC'],
+        website: 'https://therosaryschool.com/', feeYear: '2026–27', annualFee: 53400, annualFeeDisplay: '₹45K–₹53.4K',
+        firstYearTotal: 62850, feeLocked: false, refundableDeposit: 7050, str: 20, strText: '20:1',
+        busStatus: 'available', busText: 'Est. ₹15,000/yr listed on SchoolsUniverse (verify routes).',
+        admissionMode: 'fcfs', admissionBadge: 'Enquiry Form',
+        admissionCriteria: 'Enquiry form on new management website; no Class 1 lottery/minority policy published.',
+        rating: 4.2, ratingSource: 'Google (255)',
+        reviewPros: 'Shift toward interactive/conceptual learning, language & logic focus, affordable neighborhood option.',
+        reviewCons: 'Currently under "New Management"—verify faculty stability, fee transparency & board affiliation in person.',
+        tags: ['lowstr'],
+        feeProgression: [
+          ['Base Estimate (SchoolsUniverse)', '₹53,400/yr (exact Class 1–12 not published)']
+        ],
+        breakdown: [
+          ['App + Adm + Security', '₹400 + ₹2,000 + ₹7,050'],
+          ['Annual Fee', '₹45,000 – ₹53,400 / yr']
+        ],
+        highlights: 'Long-standing neighborhood school in Viman Nagar with low STR (20:1).',
+        sources: [
+          { label: 'Official Site', url: 'https://therosaryschool.com/' },
+          { label: 'SchoolsUniverse', url: 'https://www.schoolsuniverse.com/school/the-rosary-school-pune' }
+        ]
+      },
+      {
+        id: 'hind-english-viman', name: 'Hind English Medium School', location: 'Viman Nagar',
+        locality: 'Clover Park, Viman Nagar', distance: 6.0, category: 'Private', boards: ['CBSE'],
+        website: 'https://myschoolscout.in/schools-in/viman-nagar-pune', feeYear: '2026 est.', annualFee: 58250, annualFeeDisplay: '₹31.5K–₹85K',
+        firstYearTotal: 58250, feeLocked: false, refundableDeposit: 0, str: 20, strText: '20:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'fcfs', admissionBadge: 'Contact Office',
+        admissionCriteria: 'No public lottery/admission circular found online; verify directly.',
+        rating: 4.0, ratingSource: 'SchoolScout',
+        reviewPros: 'Co-ed Nursery–12 CBSE, CCTV, play area, indoor sports, STR 20:1.',
+        reviewCons: 'Limited online fee transparency & official site details.',
+        tags: ['lowstr', 'sports'],
+        feeProgression: [['Overall Range', '₹43K–₹85K/yr (SchoolScout)']],
+        breakdown: [['Indicative Fee', '₹31,500 – ₹85,000 / yr']],
+        highlights: 'Moderate-fee CBSE option in Clover Park, Viman Nagar.',
+        sources: [{ label: 'SchoolScout', url: 'https://myschoolscout.in/schools-in/viman-nagar-pune' }]
+      },
+
+      // --- WADGAON SHERI ---
+      {
+        id: 'st-arnolds', name: "St. Arnold's Central School", location: 'Wadgaon Sheri',
+        locality: 'Adarsh Nagar, Wadgaon Sheri', distance: 6.4, category: 'Private', boards: ['CBSE'],
+        website: 'https://arnoldcentralschoolpune.edu.in/', feeYear: '2026–27 (Official)', annualFee: 51500, annualFeeDisplay: '₹51.5K–₹59.6K',
+        firstYearTotal: 59600, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'unverified', busText: 'Not published on fee page.',
+        admissionMode: 'fcfs', admissionBadge: 'Nursery/XI Only',
+        admissionCriteria: 'Official notice (Dec 2026): "No Admissions available for any classes as of now." Nursery & XI instructions announced Jan 2027. Direct Class 1 seats rarely open.',
+        rating: 4.0, ratingSource: 'Justdial (427)',
+        reviewPros: 'Strong discipline culture ("DISCIPLINE ACE" app), very affordable CBSE fees, strong ethics & academics.',
+        reviewCons: 'Strict rules & very limited direct Class 1 vacancies outside Nursery progression.',
+        tags: [],
+        feeProgression: [
+          ['Nursery–LKG / UKG', '₹60,500 / ₹49,500/yr'],
+          ['Class 1–10', '₹51,500 (Ezyschooling) – ₹59,600/yr (Official)'],
+          ['Class 11 / 12', '₹58,500 / ₹53,000/yr']
+        ],
+        breakdown: [
+          ['Official 3 Installments', '₹21,900 (Apr) + ₹19,000 (Aug) + ₹18,700 (Jan) = ₹59,600']
+        ],
+        highlights: 'Christian SVD-managed CBSE school (Class 1–12) on Nagar Rd corridor.',
+        sources: [
+          { label: 'Official Site', url: 'https://arnoldcentralschoolpune.edu.in/' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/st-arnolds-central-school-wadgaon-sheri-pune/fees-structure' }
+        ]
+      },
+      {
+        id: 'sfds-wadgaon-sheri', name: 'St. Francis De Sales School', location: 'Wadgaon Sheri',
+        locality: '5th Mile, Shaanwadi, Wadgaon Sheri', distance: 5.5, category: 'Private', boards: ['SSC'],
+        website: 'https://www.sfsschoolpune.in/', feeYear: '2026–27', annualFee: 40000, annualFeeDisplay: '₹40,000',
+        firstYearTotal: 40000, feeLocked: false, refundableDeposit: 0, str: 22, strText: '22–40:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'priority', admissionBadge: 'Christian Minority',
+        admissionCriteria: 'Permanent Unaided Private Christian Minority School (exempt from 25% RTE quota). Shift timings: Primary (I–V) runs 12:40–5:30 pm.',
+        rating: 4.3, ratingSource: 'Justdial (144)',
+        reviewPros: 'Low fees, convent-style values & discipline, balanced studies & sports.',
+        reviewCons: 'Afternoon shift for Primary (I–V); isolated Justdial complaint on waste burning.',
+        tags: [],
+        feeProgression: [['Nursery – Class 10', '₹40,000/yr flat (est. band ₹40K–₹60K)']],
+        breakdown: [['Recurring Annual', '₹40,000 / yr (AcadSetu tuition ₹30K)']],
+        highlights: 'Established 1995 convent minority school directly on Nagar Rd.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.sfsschoolpune.in/' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/St-Francis-De-Sales-School-Near-Panch-Mile-Shaanwadi-Aga-Nagar-Vadgaon-Sheri/020PXX20-XX20-171028072219-C7T9_BZDET' }
+        ]
+      },
+      {
+        id: 'orchids-wadgaon', name: 'Orchids The International (Wadgaon Sheri)', location: 'Wadgaon Sheri',
+        locality: 'Siddhi Nagar, Wadgaon Sheri', distance: 6.4, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.orchidsinternationalschool.com/pune-branches/wadgaon-sheri', feeYear: '2026–27', annualFee: 130000, annualFeeDisplay: '₹82K–₹1.40L',
+        firstYearTotal: 141300, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'available', busText: 'Confirm Kharadi route & annual fee directly.',
+        admissionMode: 'assessment', admissionBadge: 'Interaction',
+        admissionCriteria: 'Enquiry → campus visit → interaction/assessment → doc check. No lottery/RTE listed.',
+        rating: 2.8, ratingSource: 'Justdial (21)',
+        reviewPros: 'Robotics, coding, chess, astronomy & structured sports modules.',
+        reviewCons: 'Low local Justdial rating (2.8/5) vs. peer schools; higher STR (~40:1 listed).',
+        tags: ['stem', 'arts'],
+        feeProgression: [
+          ['Pre-Nursery – UKG (chain)', '₹1,10,000/yr'],
+          ['Grade 1–2 (chain)', '₹1,40,000/yr'],
+          ['Grade 3–5 / 6–8 / 9–10', '₹1.45L / ₹1.60L / ₹1.80L/yr']
+        ],
+        breakdown: [['App + Admission', '₹1,300 + ₹10,000'], ['Tuition (Official starting)', '₹10,833/mo+ (~₹1.30L/yr)']],
+        highlights: 'Tech-enabled CBSE branch in Wadgaon Sheri.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.orchidsinternationalschool.com/pune-branches/wadgaon-sheri' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Orchids-The-International-School-Behind-It-Tower-Rakshak-Nagar-Mahadev-Nagar-Vadgaon-Sheri/020PXX20-XX20-220125081649-W2M8_BZDET/reviews' }
+        ]
+      },
+
+      // --- KALYANI NAGAR ---
+      {
+        id: 'bishops-kalyani-nagar', name: "The Bishop's Co-Ed School", location: 'Kalyani Nagar',
+        locality: 'Kalyani Nagar', distance: 7.8, category: 'Private', boards: ['ICSE'],
+        website: 'https://thebishopsschool.org/pd/otherinfo.html', feeYear: 'Indicative', annualFee: 85000, annualFeeDisplay: '~₹80K–₹90K',
+        firstYearTotal: 85000, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'available', busText: 'Yes — buses operate (verify Kharadi route & fee).',
+        admissionMode: 'priority', admissionBadge: 'Minority / Alumni',
+        admissionCriteria: 'Minority unaided institution (no RTE 25% quota); very competitive entry; Playgroup/KG progression.',
+        rating: 4.5, ratingSource: 'YellowSlate / Local',
+        reviewPros: '1864 Bishop’s Society legacy, stellar academics, soccer, basketball, karate, gymnastics, debate & music.',
+        reviewCons: 'Official Class 1 fee PDF not publicly indexed; very hard to secure mid-entry Class 1 seats.',
+        tags: ['sports', 'arts'],
+        feeProgression: [['Playgroup Ref (2025–26)', '₹80K tuition + ₹15K term + ₹5K adm'], ['Class 1 Est.', '~₹80K–₹90K/yr']],
+        breakdown: [['Indicative Annual', '~₹80,000 – ₹90,000 / yr']],
+        highlights: 'Iconic ICSE/ISC institution in Kalyani Nagar (est. 2003).',
+        sources: [
+          { label: 'Official Society Info', url: 'https://thebishopsschool.org/pd/otherinfo.html' },
+          { label: 'YellowSlate', url: 'https://yellowslate.com/blog/best-schools-in-viman-nagar-pune' }
+        ]
+      },
+      {
+        id: 'lexicon-kalyani-nagar', name: 'The Lexicon Intl (Kalyani Nagar)', location: 'Kalyani Nagar',
+        locality: 'Central Avenue, Kalyani Nagar', distance: 7.8, category: 'Private', boards: ['CBSE'],
+        website: 'https://myschoolscout.in/school/the-lexicon-international-school-kalyani-nagar-pune/fees-structure', feeYear: '2026–27', annualFee: 166750, annualFeeDisplay: '₹1,66,750',
+        firstYearTotal: 196750, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'lottery', admissionBadge: 'Minority / Draw',
+        admissionCriteria: 'Lexicon group policy typically prioritizes Punjabi linguistic minority (FCFS) with general seats via Lucky Draw; confirm Kalyani Nagar branch notice.',
+        rating: 4.3, ratingSource: 'SchoolScout',
+        reviewPros: 'Established East Pune CBSE brand, holistic focus, labs & sports.',
+        reviewCons: 'Class 1–3 fee is nearly double Classes 4–6 (~₹87K/yr)—confirm fee slab directly.',
+        tags: ['sports', 'arts'],
+        feeProgression: [['Class 1–3', '₹1,66,750/yr (+₹30K adm)'], ['Class 4–6', '~₹87,000/yr']],
+        breakdown: [['Admission (one-time)', '₹30,000'], ['Tuition + Term (Class 1)', '₹1,42,929 + ₹23,821']],
+        highlights: 'Central Avenue Kalyani Nagar CBSE campus.',
+        sources: [{ label: 'SchoolScout Fees', url: 'https://myschoolscout.in/school/the-lexicon-international-school-kalyani-nagar-pune/fees-structure' }]
+      },
+      {
+        id: 'finland-intl', name: 'Finland International School', location: 'Kalyani Nagar',
+        locality: 'Kalyani Nagar', distance: 7.8, category: 'Private', boards: ['IB', 'IGCSE', 'CBSE', 'ICSE'],
+        website: 'https://ezyschooling.com/admissions/school-admission-in-kalyani-nagar-pune', feeYear: '2026 est.', annualFee: 343500, annualFeeDisplay: '₹1.70L–₹5.17L',
+        firstYearTotal: 343500, feeLocked: false, refundableDeposit: 0, str: 25, strText: '25:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'assessment', admissionBadge: 'Interaction',
+        admissionCriteria: 'Verify active board affiliation & grade expansion beyond Class 6.',
+        rating: 4.2, ratingSource: 'Ezyschooling',
+        reviewPros: 'Nordic inquiry-based pedagogy (est. 2022), STR 25:1.',
+        reviewCons: 'Newer school currently listed up to Class 6 only; wide unitemized fee band.',
+        tags: ['arts'],
+        feeProgression: [['Nursery – Class 6', '₹14.17K–₹43.08K/mo']],
+        breakdown: [['Monthly Range', '₹14,170 – ₹43,080 / mo']],
+        highlights: 'Boutique Nordic-style school in Kalyani Nagar.',
+        sources: [{ label: 'Ezyschooling', url: 'https://ezyschooling.com/admissions/school-admission-in-kalyani-nagar-pune' }]
+      },
+      {
+        id: 'nagarvala-day', name: 'Nagarvala Day School', location: 'Kalyani Nagar',
+        locality: 'Nilanjali Society, Kalyani Nagar', distance: 7.8, category: 'Private', boards: ['SSC'],
+        website: 'https://ezyschooling.com/school/nagarvala-day-school-kalyani-nagar-pune/fees-structure', feeYear: '2026–27', annualFee: 37500, annualFeeDisplay: '₹35K–₹40K',
+        firstYearTotal: 37500, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'fcfs', admissionBadge: 'Contact Office',
+        admissionCriteria: 'Contact school office directly for Class 1 seat availability.',
+        rating: 4.1, ratingSource: 'Edustoke',
+        reviewPros: 'Heritage day-cum-boarding school (est. 1947/1968), very affordable.',
+        reviewCons: 'SSC board; limited online fee breakdown or bus details.',
+        tags: [],
+        feeProgression: [['Day School (Class 1)', '₹35K–₹40K/yr'], ['Boarding Option', '₹1,60,000/yr']],
+        breakdown: [['Day Tuition', '₹35,000 – ₹40,000 / yr']],
+        highlights: 'Established heritage SSC school in Kalyani Nagar.',
+        sources: [{ label: 'Ezyschooling', url: 'https://ezyschooling.com/school/nagarvala-day-school-kalyani-nagar-pune/fees-structure' }]
+      },
+
+      // --- MAGARPATTA & HADAPSAR / AMANORA ---
+      {
+        id: 'vibgyor-magarpatta', name: 'VIBGYOR High, Magarpatta', location: 'Magarpatta',
+        locality: 'MP4, Magarpatta City, Hadapsar', distance: 6.0, category: 'Private', boards: ['CBSE', 'ICSE'],
+        website: 'https://www.vibgyorhigh.com/school/pune/cbse/magarpatta', feeYear: '2026–27', annualFee: 264320, annualFeeDisplay: '₹2,64,320',
+        firstYearTotal: 280320, feeLocked: false, refundableDeposit: 0, str: 10, strText: '10:1',
+        busStatus: 'available', busText: 'Yes — bus available (some parent complaints on pickup safety; verify Kharadi route).',
+        admissionMode: 'assessment', admissionBadge: 'Written + Oral Test',
+        admissionCriteria: 'Written test + oral test + parent interaction + doc check (no lottery/minority rule). 2027–28 enquiry open Dec 2026.',
+        rating: 4.5, ratingSource: 'SchoolScout (2.9 SMK)',
+        reviewPros: 'AC smart classrooms, strong security, Sports & Performing Arts (SPA) & Post-School Activities.',
+        reviewCons: 'SchoolMyKids 2.9/5 (63 reviews): high fees ("money oriented"), rude admin & transport pickup safety complaints.',
+        tags: ['sports', 'lowstr', 'arts'],
+        feeProgression: [
+          ['Class 1–4', '₹2,64,320/yr (₹22,027/mo)'],
+          ['Class 5–7', '₹2,82,576/yr (₹23,548/mo)'],
+          ['Class 8–9', '₹3,06,768/yr (₹25,564/mo)']
+        ],
+        breakdown: [
+          ['Admission Fee (one-time)', '₹16,000'],
+          ['Class 1–4 Composite', '₹2,64,320 / yr']
+        ],
+        highlights: '2-acre Magarpatta campus with CBSE & CISCE (MA221) options and SPA focus.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.vibgyorhigh.com/school/pune/cbse/magarpatta' },
+          { label: 'Ezyschooling', url: 'https://ezyschooling.com/school/vibgyor-high-school-magarpatta-city-pune/fees-structure' },
+          { label: 'SchoolMyKids Reviews', url: 'https://www.schoolmykids.com/school/vibgyor-high-magarpatta-pune-pune-maharashtra-india-s10011798' }
+        ]
+      },
+      {
+        id: 'knowledge-habitat', name: 'The Knowledge Habitat (HDFC School)', location: 'Magarpatta',
+        locality: 'Behind Kalyan Jewellers, Magarpatta / Hadapsar', distance: 6.0, category: 'Private', boards: ['CBSE'],
+        website: 'https://theknowledgehabitat.com/schools/pune/admission', feeYear: '2025–28 (Official)', annualFee: 193760, annualFeeDisplay: '₹1,93,760',
+        firstYearTotal: 347400, feeLocked: false, refundableDeposit: 50000, str: 14, strText: '14:1',
+        busStatus: 'available', busText: 'Yes — Surakshit Vaahan Policy compliant buses.',
+        admissionMode: 'assessment', admissionBadge: 'Assess. + RTE',
+        admissionCriteria: 'EOI → Reg ₹1,500 → application → interaction/assessment → offer. Age: 6 yrs as on 30 Sep. Explicitly admits under RTE Act & SEN inclusive.',
+        rating: 4.0, ratingSource: 'Justdial (122)',
+        reviewPros: 'Well-trained teachers, Microsoft Showcase digital campus, strong extracurriculars, low STR (14:1).',
+        reviewCons: 'Steep 2027–28 one-time upfront fees (~₹88.5K non-ref + ₹50K refundable deposit + 1 mo tuition).',
+        tags: ['sports', 'lowstr', 'stem', 'arts'],
+        feeProgression: [
+          ['Gr I (2025–26)', '₹13,840/mo + 2×₹27,680 term'],
+          ['Gr II (2026–27)', '₹15,090/mo'],
+          ['Gr III (2027–28)', '₹16,450/mo'],
+          ['Gr IV (2028–29)', '₹17,930/mo'],
+          ['Gr V (2029–30)', '₹19,540/mo'],
+          ['XI–XII Comm / Sci', '₹17,540 / ₹18,130/mo']
+        ],
+        breakdown: [
+          ['2027–28 One-Time (Gr 1–12)', 'Reg ₹1.5K + Facilities ₹50,780 + Co-curr ₹36,280 + 1 mo tuition'],
+          ['Security Deposit (refundable)', '₹50,000']
+        ],
+        highlights: '3+ acre green campus under Shiv Nadar Foundation stewardship; Nursery–12 CBSE.',
+        sources: [
+          { label: 'Official Site', url: 'https://theknowledgehabitat.com/schools/pune/admission' },
+          { label: 'Legacy Fee Schedule', url: 'https://www.thehdfcschool.com/pune/admission-process.html' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/The-HDFC-School-Behind-Kalyan-Jewellers-Hadapsar/020PXX20-XX20-170110081609-S2H4_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'mentor-magarpatta', name: 'Mentor International School', location: 'Magarpatta',
+        locality: 'Near West Gate, MP5, Magarpatta City', distance: 6.0, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.mentorinternationalschool.com/', feeYear: '2026–27', annualFee: 80750, annualFeeDisplay: '₹71.5K–₹90K',
+        firstYearTotal: 81500, feeLocked: false, refundableDeposit: 0, str: 22, strText: '22–40:1',
+        busStatus: 'available', busText: 'GPS-tracked transport (minor transport issues noted in reviews).',
+        admissionMode: 'fcfs', admissionBadge: 'FCFS + Assess.',
+        admissionCriteria: 'FCFS after eligibility & readiness assessment + campus tour. Form fee ₹1,000. Govt. of Maharashtra age norms.',
+        rating: 4.3, ratingSource: 'Justdial (274)',
+        reviewPros: 'GPS transport, approachable principal/management, BVG housekeeping cleanliness.',
+        reviewCons: 'Fee brochure gated behind enquiry; occasional washroom/transport complaints.',
+        tags: ['lowstr'],
+        feeProgression: [['Class 1 (UniApply / SU)', '₹71,500 – ₹90,000/yr (full PDF gated)']],
+        breakdown: [['Form + Adm (est.)', '₹1,000 + ₹10,000'], ['Class 1 Recurring', '₹71,500 – ₹90,000 / yr']],
+        highlights: 'Est. 2018 inside Magarpatta City; CBSE affil. 1131255.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.mentorinternationalschool.com/admission/' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Mentor-International-School-Near-West-Gate-Magarpatta-City-hadapsar/020PXX20-XX20-180521095029-Y8J8_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'billabong-hadapsar', name: 'Billabong High International', location: 'Hadapsar',
+        locality: 'Amanora / Malwadi Rd, Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE', 'IGCSE'],
+        website: 'https://www.billabonghighschool.com/cbse-school-amanora-hadapsar-pune/admissions/', feeYear: 'Official PDF', annualFee: 202000, annualFeeDisplay: '₹2,02,000',
+        firstYearTotal: 223500, feeLocked: false, refundableDeposit: 0, str: 22, strText: '22:1',
+        busStatus: 'available', busText: 'Yes — billed extra (not on FeeCard PDF).',
+        admissionMode: 'assessment', admissionBadge: 'Skill Assess.',
+        admissionCriteria: 'Counsellor interaction → form → docs → Skill Assessment (aptitude & grade fitment) → orientation.',
+        rating: 4.5, ratingSource: 'YellowSlate (101)',
+        reviewPros: 'Strong extracurriculars, holistic experiential pedagogy, CBSE + Cambridge/CAIE tracks.',
+        reviewCons: 'Higher tuition vs. peer CBSE schools; exact session year omitted on FeeCard PDF.',
+        tags: ['lowstr', 'arts', 'sports'],
+        feeProgression: [
+          ['Grade 1–4 (CBSE)', '₹2,02,000/yr (Q1 ₹80.8K; Q2–Q4 ₹40.4K)'],
+          ['Grade 5–8 (CBSE)', '₹2,15,600/yr'],
+          ['Grade 9–10 (CBSE)', '₹2,28,300/yr']
+        ],
+        breakdown: [['Form + Admission', '₹1,500 + ₹20,000'], ['Grade 1–4 Annual', '₹2,02,000 / yr (incl. ₹50 PTA)']],
+        highlights: 'Experiential CBSE (Gr 1–12) & Cambridge/CAIE (Gr 5–A Levels) campus near Amanora.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.billabonghighschool.com/cbse-school-amanora-hadapsar-pune/admissions/' },
+          { label: 'Official FeeCard PDF', url: 'https://www.billabonghighschool.com/docs/hadapsar/FeeCard.pdf' },
+          { label: 'YellowSlate Reviews', url: 'https://yellowslate.com/pune/billabong-high-international-school-hadapsar-reviews' }
+        ]
+      },
+      {
+        id: 'giis-hadapsar', name: 'Global Indian International School', location: 'Hadapsar',
+        locality: 'Leisure Town, Sade Satra Nali, Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://globalindianschool.org/pune/hadapsar/', feeYear: 'Official myGIIS', annualFee: 122472, annualFeeDisplay: '₹1,22,472',
+        firstYearTotal: 198772, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'available', busText: 'Yes — published zone slabs: ₹1,675–₹4,525/mo. Confirm Kharadi zone.',
+        admissionMode: 'assessment', admissionBadge: 'Interactive',
+        admissionCriteria: 'Enquiry → tour → counsellor interaction. Age: Class 1 = 6–7 yrs. 10% sibling tuition discount.',
+        rating: 4.0, ratingSource: 'Listing (sparse)',
+        reviewPros: 'Global Schools Group, SMART classrooms, published monthly bus slabs, scholarships.',
+        reviewCons: 'Few verified public parent review counts; ₹24K deposit listed non-refundable (verify directly).',
+        tags: ['stem', 'arts'],
+        feeProgression: [
+          ['Std 1 (3 terms/yr)', '₹40,824/term (~₹1,22,472/yr)'],
+          ['Std 2 / 3 / 4 / 5', '₹41,472 / ₹41,580 / ₹41,688 / ₹41,796/term'],
+          ['Std 6 / 7', '₹47,412 / ₹47,844/term (~₹1.42L–₹1.44L/yr)']
+        ],
+        breakdown: [
+          ['One-Time (myGIIS)', 'Reg ₹2K + Adm ₹50.3K + Deposit ₹24K (flagged non-ref)'],
+          ['Std 1 Recurring', '₹1,22,472 / yr']
+        ],
+        highlights: 'Only school in this radius with transparent official monthly bus slabs.',
+        sources: [
+          { label: 'Official Site', url: 'https://globalindianschool.org/pune/hadapsar/' },
+          { label: 'Official myGIIS Fees', url: 'https://mygiis.org/GIISStudentcontract/FeesStructure.aspx?Campus=Pun4u1yv&show=E' }
+        ]
+      },
+      {
+        id: 'amanora-hadapsar', name: 'Amanora School', location: 'Hadapsar',
+        locality: 'Amanora Park Town, Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.amanoraschool.edu.in/admission', feeYear: '2025–26 (Official)', annualFee: 115000, annualFeeDisplay: '₹1,15,000',
+        firstYearTotal: 124600, feeLocked: false, refundableDeposit: 0, str: 20, strText: '20:1',
+        busStatus: 'available', busText: 'Yes — buses operate (confirm Kharadi stop & slab).',
+        admissionMode: 'fcfs', admissionBadge: 'FCFS',
+        admissionCriteria: 'Official Circular CIR/26: FCFS basis; deadline Oct 6. Age: Class I = 5y 5m as on Jun 1. Student + parent interaction (no written test).',
+        rating: 4.2, ratingSource: 'Edustoke (4.0 Ezy)',
+        reviewPros: 'Clean solar green campus, smartboards, friendly primary teachers, international exposure, STR 20:1.',
+        reviewCons: 'Complaints of dismissive admission desk, overcrowded feel, weak 11–12th academics & historic 2018 fee dispute.',
+        tags: ['lowstr', 'sports', 'daycare'],
+        feeProgression: [
+          ['Grade 1 (Official)', '₹1,15,000/yr'],
+          ['Grades 2–4', '₹1.09L – ₹1.10L/yr'],
+          ['Grades 5–8', '₹1.11L – ₹1.12L/yr'],
+          ['Grades 9–10', '₹1.07L – ₹1.08L/yr'],
+          ['XI–XII Sci / Comm-Hum', '₹1,24,890 / ₹1,11,090/yr']
+        ],
+        breakdown: [['Reg + Adm (Ezyschooling)', '₹2,000 + ₹7,600'], ['Grade 1 Tuition', '₹1,15,000 / yr']],
+        highlights: 'Ryan-managed 3,000+ student green campus inside Amanora Park Town with daycare & meals.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.amanoraschool.edu.in/admission' },
+          { label: 'Official Fee PDF', url: 'https://www.amanoraschool.edu.in/public/uploads/disclosure/C1.%20Fee%20Structure.pdf' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Amanora-School-Village-Sade-Satara-Nali-Hadapsar-Kharadi-Bypass-Hadapsar/020PXX20-XX20-101229075028-G7X4_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'wisdom-world-hadapsar', name: 'Wisdom World School', location: 'Hadapsar',
+        locality: 'Ramchandra Sakure Marg, Hadapsar', distance: 6.5, category: 'Private', boards: ['ICSE'],
+        website: 'https://www.wisdomworldschool.in/Hadapsar/school-admission-process.php', feeYear: '2026 est.', annualFee: 110000, annualFeeDisplay: '~₹1,10,000',
+        firstYearTotal: 150000, feeLocked: false, refundableDeposit: 15000, str: 40, strText: '40:1',
+        busStatus: 'available', busText: 'Yes — GPS bus tracking (~₹18K/yr est. on Edustoke).',
+        admissionMode: 'assessment', admissionBadge: 'Principal Int.',
+        admissionCriteria: 'Forms open Oct 6. Online form → mandatory printed office submission (₹1,500 fee) → Principal interaction → email shortlist.',
+        rating: 4.3, ratingSource: 'SchoolScout',
+        reviewPros: 'Organized principal, positive balanced environment, robotics/labs, skating & taekwondo.',
+        reviewCons: '40:1 STR; complaints about non-refundable admission charges and perceived bias.',
+        tags: ['sports', 'stem', 'daycare'],
+        feeProgression: [['Indicative (Edustoke)', '~₹1,10,000/yr + ₹25K adm + ₹15K sec + ₹18K bus']],
+        breakdown: [['Processing Fee', '₹1,500'], ['Est. Recurring', '~₹1,10,000 / yr']],
+        highlights: 'Permanent ICSE affiliation (2022), Pre-Nursery–Class 10.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.wisdomworldschool.in/Hadapsar/school-admission-process.php' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Wisdom-World-School-Near-Dsk-Toyoto-Showroom-Ramchandra-Sakure-Marg-Hadapsar/020PXX20-XX20-150123115740-P5A1_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'podar-hadapsar', name: 'Podar International School (Hadapsar)', location: 'Hadapsar',
+        locality: 'Kalepadal, Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.podareducation.org/school/hadapsar/fee-structure-hadapsar', feeYear: '2025–26', annualFee: 137920, annualFeeDisplay: '₹1,37,920',
+        firstYearTotal: 146540, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'fcfs', admissionBadge: 'FCFS',
+        admissionCriteria: 'FCFS (confirmed upon document check + 1st-term fee). 5% off full-year payment & GrayQuest 0% EMI.',
+        rating: 4.7, ratingSource: 'Google (151)',
+        reviewPros: 'Caring teachers, smartboards, security, strong parent satisfaction (4.6/5 on 164 Justdial reviews).',
+        reviewCons: 'Extra fees for sports/events, frequent monthly testing & bureaucratic PTMs. Much costlier than Podar Upper Kharadi.',
+        tags: ['stem'],
+        feeProgression: [['Class 1–4', '₹1,37,920/yr (+₹8,620 adm)'], ['Class 5', '₹1,37,920/yr (+₹9,190 adm)']],
+        breakdown: [['Admission (one-time)', '₹8,620'], ['Quarterly Fee (Class 1–4)', '₹34,480 × 4 = ₹1,37,920']],
+        highlights: 'CBSE est. 2022 (affil. 1131517), Nursery–Class 10.',
+        sources: [
+          { label: 'Official Fees Page', url: 'https://www.podareducation.org/school/hadapsar/fee-structure-hadapsar' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Podar-International-School-Near-Navratna-Exotica-Opposite-Mayur-Geminus-Ganesh-Colony-Kalepadal-Hadapsar/020PXX20-XX20-221222125925-V5Z9_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'pawar-public-amanora', name: 'Pawar Public School', location: 'Hadapsar',
+        locality: 'Amanora Park Town, Hadapsar', distance: 6.5, category: 'Private', boards: ['ICSE'],
+        website: 'https://pawarpublicschool.com/hadapsar/', feeYear: '2027–28 (Nur ref)', annualFee: 90890, annualFeeDisplay: '₹90,890 (Nur ref)',
+        firstYearTotal: 208390, feeLocked: false, refundableDeposit: 80000, str: 22, strText: '22:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'lottery', admissionBadge: 'Lottery System',
+        admissionCriteria: 'Confirmed lottery system (e.g. Nursery Nov 17–19 forms → Nov 30 lottery draw). Strict DOB cutoff; Class 1 filled mostly via Sr. KG progression unless vacant.',
+        rating: 4.3, ratingSource: 'Justdial (554)',
+        reviewPros: 'Strong ICSE board results (~90% avg), caring interactive teachers, structured syllabus, STR 22:1.',
+        reviewCons: 'Strict DD-only payment + ₹80K refundable caution deposit; occasional communication/transparency complaints.',
+        tags: ['lowstr', 'sports'],
+        feeProgression: [
+          ['Nursery 2027–28 (Official)', '₹90,890/yr (revised every 2 yrs)'],
+          ['Gr 1–10 (SchoolsUniverse est.)', '₹6K/mo rising to ₹10K/mo']
+        ],
+        breakdown: [
+          ['Form + Adm + Infra (Nur ref)', '₹2,500 + ₹20,000 + ₹15,000'],
+          ['Caution Money (refundable)', '₹80,000 (DD only)']
+        ],
+        highlights: 'Sought-after CISCE/ICSE school (MA128, est. 2013) inside Amanora Park Town.',
+        sources: [
+          { label: 'Official Site', url: 'https://pawarpublicschool.com/hadapsar/' },
+          { label: 'Lottery PDF', url: 'https://pawarpublicschool.com/hadapsar/images/pdffiles/Lottery_1_-_Nursery_Admission_2027-2028.pdf' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Pawar-Public-School-Hadapsar/020P1227162436R3Q2H3_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'lexicon-hadapsar', name: 'The Lexicon School, Hadapsar', location: 'Hadapsar',
+        locality: 'Near SP Infocity, Saswad Rd, Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://hadapsar.lexiconedu.in/admission-policy/', feeYear: '2026–27 (Official)', annualFee: 63113, annualFeeDisplay: '₹63,113',
+        firstYearTotal: 83113, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'Not listed on official fee PDF.',
+        admissionMode: 'lottery', admissionBadge: 'Minority + Draw',
+        admissionCriteria: 'Punjabi Linguistic Minority priority (FCFS); general applicants via Lucky Draw. Age (Class 1): 6 to <7 yrs as on 31 Dec.',
+        rating: 4.8, ratingSource: 'Google (362)',
+        reviewPros: 'Cooperative teachers, C2B stage-confidence program, active sports/exhibitions, 4.5/5 Justdial (602).',
+        reviewCons: 'Isolated complaints of senior-junior bullying, strictness & pushing C2B for Google ratings.',
+        tags: ['sports'],
+        feeProgression: [
+          ['Nursery', '₹69,000/yr (+₹10K adm)'],
+          ['Class 1', '₹63,113/yr (+₹20K adm)'],
+          ['Class 10', '₹59,913/yr (+₹30K adm)']
+        ],
+        breakdown: [['Admission (Class I–IX)', '₹20,000'], ['Tuition + Term (Class I)', '₹54,097 + ₹9,016 = ₹63,113']],
+        highlights: 'Est. 2012, Pre-Nursery–12 CBSE, strong parent rating.',
+        sources: [
+          { label: 'Official Policy', url: 'https://hadapsar.lexiconedu.in/admission-policy/' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/The-Lexicon-School-Near-Sp-Infocity-Flying-Club-Tukai-Darshan/020PXX20-XX20-120511121302-S5S7_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'narayana-hadapsar', name: 'Narayana e-Techno School', location: 'Hadapsar',
+        locality: 'Amanora / Hadapsar', distance: 6.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://branches.narayanaschools.in/narayana-school/education-in-pune/education-in-hadapsar/narayana-etechno-school-in-hadapsar-pune--hZPrCy/products/narayana-schools-in-Hadapsar-Pune-fees-%26-facilities', feeYear: 'Unpublished', annualFee: null, annualFeeDisplay: 'Enquire',
+        firstYearTotal: null, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'unverified', busText: 'Confirm routes directly with branch.',
+        admissionMode: 'assessment', admissionBadge: 'Enquiry',
+        admissionCriteria: 'Competitive-exam oriented (eChamps/eTechno/JEE-NEET); verify Class 1 entry criteria at branch.',
+        rating: 4.5, ratingSource: 'Justdial (123)',
+        reviewPros: '4.6/5 branch rating (96), strong competitive-exam & Olympiad focus.',
+        reviewCons: 'Fees not published online; heavily academic/exam-driven approach may be intense for young kids.',
+        tags: ['stem'],
+        feeProgression: [['Class 1–12', 'Not published online']],
+        breakdown: [['Fee Sheet', 'Obtain directly from Hadapsar/Amanora branch']],
+        highlights: 'Nursery–Class 12 CBSE with Olympiad & STEM foundation.',
+        sources: [{ label: 'Official Branch Page', url: 'https://branches.narayanaschools.in/narayana-school/education-in-pune/education-in-hadapsar/narayana-etechno-school-in-hadapsar-pune--hZPrCy/products/narayana-schools-in-Hadapsar-Pune-fees-%26-facilities' }]
+      },
+      {
+        id: 'sadhana-hadapsar', name: 'Sadhana English Medium School', location: 'Hadapsar',
+        locality: 'Malwadi, Hadapsar', distance: 6.5, category: 'Private', boards: ['SSC', 'CBSE'],
+        website: 'https://ezyschooling.com/school/sadhana-english-medium-school-hadapsar-pune', feeYear: '2026–27', annualFee: 32000, annualFeeDisplay: '₹32,000',
+        firstYearTotal: 32000, feeLocked: false, refundableDeposit: 0, str: 30, strText: '30:1',
+        busStatus: 'unverified', busText: 'Not verified online.',
+        admissionMode: 'fcfs', admissionBadge: 'Opens Mar',
+        admissionCriteria: 'Admissions listed opening in March; no official website or lottery notice verified.',
+        rating: 4.2, ratingSource: 'Google (218)',
+        reviewPros: 'Very affordable (est. 1994), caring foundational-years teachers.',
+        reviewCons: 'Rude admin when seats full, poor homework/WhatsApp communication complaints.',
+        tags: [],
+        feeProgression: [['Nursery–UKG', '₹28,000/yr'], ['Class 1–5', '₹32,000/yr'], ['Class 6–8 / 9–10', '₹35,000 / ₹38,000/yr']],
+        breakdown: [['Class 1–5 Recurring', '₹32,000 / yr (₹2,667/mo)']],
+        highlights: 'Low-fee neighborhood school in Malwadi, Hadapsar.',
+        sources: [{ label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/Sadhana-English-Medium-School-Near-Sane-Guru-Ji-Hospital-Malwadi-Hadapsar/020P1219829755F1P1P2_BZDET/reviews' }]
+      },
+
+      // --- MANJARI ---
+      {
+        id: 'kalyani-manjari', name: 'The Kalyani School', location: 'Manjari',
+        locality: 'Manjari Budruk (near Hadapsar)', distance: 7.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.thekalyanischool.com/assets/pdf/mandatory/Fee-Structure2026-27.pdf', feeYear: '2026–27 (Official)', annualFee: 230000, annualFeeDisplay: '₹2,30,000',
+        firstYearTotal: 303000, feeLocked: false, refundableDeposit: 70000, str: 20, strText: '20:1',
+        busStatus: 'available', busText: 'Yes — confirm Kharadi route & slab.',
+        admissionMode: 'assessment', admissionBadge: 'Official Form',
+        admissionCriteria: 'Verify exact Class 1 interaction/lottery guidelines directly via official site.',
+        rating: 4.4, ratingSource: 'Local CBSE',
+        reviewPros: 'Spacious 22,350 sq m campus (est. 2015), popular premium CBSE school near Hadapsar/Manjari.',
+        reviewCons: 'High fee + ₹70K refundable caution deposit; Manjari–Kharadi peak traffic.',
+        tags: ['sports', 'lowstr', 'arts'],
+        feeProgression: [['2026–27 Official PDF', '₹2,30,000/yr (₹57,500/qtr)'], ['Class 10 (Careers360)', '₹2,31,600/yr']],
+        breakdown: [['Reg + Ref. Caution', '₹3,000 + ₹70,000'], ['Annual Tuition', '₹2,30,000 / yr']],
+        highlights: 'LKG–Class 12 premium CBSE campus on 22,350 sq m land.',
+        sources: [{ label: 'Official Fee PDF', url: 'https://www.thekalyanischool.com/assets/pdf/mandatory/Fee-Structure2026-27.pdf' }]
+      },
+
+      // --- TINGRE NAGAR & LOHEGAON (INCL. KVs) ---
+      {
+        id: 'pune-intl-tingre', name: 'Pune International School', location: 'Tingre Nagar',
+        locality: 'Vidyanagar, Tingre Nagar', distance: 8.0, category: 'Private', boards: ['CBSE'],
+        website: 'https://www.puneinternationalschool.in/school_fee_structure.php', feeYear: '2026–27 (Locked)', annualFee: 56500, annualFeeDisplay: '₹56,500',
+        firstYearTotal: 56500, feeLocked: true, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'available', busText: 'Yes — transport available (confirm Kharadi stop).',
+        admissionMode: 'fcfs', admissionBadge: 'Fee Locked 29–30',
+        admissionCriteria: 'Govt/minority concessions available; confirm Class 1 form window.',
+        rating: 4.1, ratingSource: 'UniApply',
+        reviewPros: 'Official fee lock through AY 2029–30 — huge predictability for 2028–29 planning.',
+        reviewCons: 'One-time admission fee & bus stops not listed online.',
+        tags: ['stem'],
+        feeProgression: [['Std 1–4 (locked till 2029–30)', '₹56,500/yr']],
+        breakdown: [['Tuition + Terms + Comp + Misc', '₹45,500 + ₹6,000 + ₹4,000 + ₹1,000 = ₹56,500']],
+        highlights: 'Nursery–Class 12 CBSE continuity with locked fee schedule.',
+        sources: [{ label: 'Official Fee Page', url: 'https://www.puneinternationalschool.in/school_fee_structure.php' }]
+      },
+      {
+        id: 'kv2-afs', name: 'PM SHRI KV No. 2 (AFS Lohegaon)', location: 'Lohegaon',
+        locality: 'Burma Shell, Lohegaon Rd (near Airport)', distance: 8.0, category: 'KV', boards: ['CBSE'],
+        website: 'https://no2puneafs.kvs.ac.in/en/fee-structure/', feeYear: '2026–27 (Official)', annualFee: 6000, annualFeeDisplay: '₹6,000/yr',
+        firstYearTotal: 6025, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'No official KV bus; private vans/autos only.',
+        admissionMode: 'priority', admissionBadge: 'KV Lottery / Priority',
+        admissionCriteria: 'KVS guidelines: 25% RTE lottery + SC/ST/OBC-NCL + Priority 1–5 (Cat 1 Central Govt/Defence first). Age: 6 to <8 yrs as on 31 Mar.',
+        rating: 4.2, ratingSource: 'Justdial (182)',
+        reviewPros: '₹6,000/yr CBSE, established AFS campus, strong academic consistency.',
+        reviewCons: 'No school buses; tough entry for private-sector civilians.',
+        tags: ['sports'],
+        feeProgression: [
+          ['Class 1–2', '₹6,000/yr'],
+          ['Class 3–8', '₹7,200/yr'],
+          ['Class 9–10 (Boys / Girls)', '₹9,600 / ₹7,200/yr'],
+          ['Class 11–12 Sci (Boys / Girls)', '₹12,000–₹12,600 / ₹7,200–₹7,800/yr']
+        ],
+        breakdown: [['Admission (one-time)', '₹25'], ['VVN (Class 1)', '₹500 / mo (₹6,000/yr)']],
+        highlights: 'KV Code 1224; CBSE affil. 1100031; 22 min drive from Evolvus.',
+        sources: [{ label: 'Official Fee Page', url: 'https://no2puneafs.kvs.ac.in/en/fee-structure/' }]
+      },
+      {
+        id: 'kv1-afs', name: 'PM SHRI KV No. 1 (AFS Lohegaon)', location: 'Lohegaon',
+        locality: 'Air Force Station, Lohegaon Rd', distance: 8.2, category: 'KV', boards: ['CBSE'],
+        website: 'https://no1afspune.kvs.ac.in/en/', feeYear: '2026–27 (Official)', annualFee: 6000, annualFeeDisplay: '₹6,000/yr',
+        firstYearTotal: 6025, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'No official KV bus; private vans/autos only.',
+        admissionMode: 'priority', admissionBadge: 'KV Lottery / Priority',
+        admissionCriteria: 'KVS guidelines: 25% RTE lottery + SC/ST/OBC-NCL + Priority 1–5. Age: 6 to <8 yrs as on 31 Mar.',
+        rating: 4.3, ratingSource: 'KVS Flagship',
+        reviewPros: 'Oldest AFS Lohegaon KV (affil. 1100010), ₹6,000/yr, strong CBSE standards.',
+        reviewCons: 'Ignore erroneous Ezyschooling fees; tough entry for Cat 5 civilians.',
+        tags: ['sports'],
+        feeProgression: [['Class 1–2', '₹6,000/yr'], ['Class 3–8', '₹7,200/yr'], ['Class 11–12 Sci (Boys)', '₹12,000–₹12,600/yr']],
+        breakdown: [['Admission (one-time)', '₹25'], ['VVN (Class 1)', '₹500 / mo']],
+        highlights: 'KV Code 1223; 21 min drive from Evolvus.',
+        sources: [{ label: 'Official Fee Page', url: 'https://no1afspune.kvs.ac.in/en/fee-structure/' }]
+      },
+
+      // --- CAMP / YERAWADA (DEFENCE & KV) ---
+      {
+        id: 'aps-ghorpadi', name: 'Army Public School (APS) Pune', location: 'Camp / Yerawada',
+        locality: 'Ghorpadi Lines / Jr. Wing Camp', distance: 7.1, category: 'Defence', boards: ['CBSE'],
+        website: 'https://www.uniapply.com/school/army-public-school-ghorpadi-pune/fee-structure/', feeYear: '2026 est.', annualFee: 21589, annualFeeDisplay: '~₹21,589',
+        firstYearTotal: 23189, feeLocked: false, refundableDeposit: 0, str: null, strText: 'N/A',
+        busStatus: 'unverified', busText: 'Served by School Bus Cell Pune (Ghorpadi/military quarters; Kharadi not listed).',
+        admissionMode: 'priority', admissionBadge: 'AWES Priority 1–3',
+        admissionCriteria: 'AWES rules: Priority 1 (Serving Army) → 2 (Ex-Army) → 3+ (Defence civilians / others strictly on vacancy). Rare for civilians.',
+        rating: 4.1, ratingSource: 'Justdial (358)',
+        reviewPros: 'Alumni on r/pune praise it as "one of the best APSs in India for 11th & 12th" with strong discipline.',
+        reviewCons: 'Extra-curriculars "only on paper" per alumni; Jr Wing Camp is 9.3 km; verify Ghorpadi Maps "temp closed" pin.',
+        tags: ['sports'],
+        feeProgression: [
+          ['Class 1–5 (UniApply est.)', '₹21,589/yr (₹1,650/mo tuition)'],
+          ['Class 6–10', '₹24,619/yr'],
+          ['Class 11–12', '₹27,319/yr']
+        ],
+        breakdown: [['Admission (one-time)', '₹1,600'], ['Tuition (I–V)', '₹1,650 / mo']],
+        highlights: 'Premier Army Public School near Southern Command / Ghorpadi.',
+        sources: [
+          { label: 'UniApply Fees', url: 'https://www.uniapply.com/school/army-public-school-ghorpadi-pune/fee-structure/' },
+          { label: 'Reddit Feedback', url: 'https://www.reddit.com/r/pune/comments/14vjl8j/feedback_of_aps_pune/' }
+        ]
+      },
+      {
+        id: 'kv-sc', name: 'PM SHRI KV Southern Command', location: 'Camp / Yerawada',
+        locality: 'Tarapore Rd, Camp', distance: 8.8, category: 'KV', boards: ['CBSE'],
+        website: 'https://scpune.kvs.ac.in/en/fee-structure/', feeYear: '2026–27 (Official)', annualFee: 6000, annualFeeDisplay: '₹6,000/yr',
+        firstYearTotal: 6025, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'Served by School Bus Cell Pune (Kharadi not listed).',
+        admissionMode: 'priority', admissionBadge: 'KV Lottery / Priority',
+        admissionCriteria: 'Uniform KVS Priority 1–5 + 25% RTE lottery. Age: 6 to <8 yrs as on 31 Mar.',
+        rating: 4.3, ratingSource: 'KVS Camp',
+        reviewPros: '₹6,000/yr CBSE, central Camp heritage campus.',
+        reviewCons: '26 min+ peak commute across river/Camp; no Kharadi official bus.',
+        tags: ['sports'],
+        feeProgression: [['Class 1–2', '₹6,000/yr'], ['Class 3–8', '₹7,200/yr'], ['Class 11–12 Sci (Boys)', '₹12,000–₹12,600/yr']],
+        breakdown: [['Admission', '₹25'], ['VVN (Class 1)', '₹500 / mo']],
+        highlights: 'PM SHRI KV inside Southern Command Camp area.',
+        sources: [{ label: 'Official Fee Page', url: 'https://scpune.kvs.ac.in/en/fee-structure/' }]
+      },
+      {
+        id: 'kv-beg', name: 'PM SHRI KV BEG & Centre', location: 'Camp / Yerawada',
+        locality: 'Deccan College Rd, Yerawada', distance: 9.8, category: 'KV', boards: ['CBSE'],
+        website: 'https://begpune.kvs.ac.in/en/', feeYear: '2026–27 (Official)', annualFee: 6000, annualFeeDisplay: '₹6,000/yr',
+        firstYearTotal: 6025, feeLocked: false, refundableDeposit: 0, str: 40, strText: '40:1',
+        busStatus: 'unverified', busText: 'No official Kharadi bus verified.',
+        admissionMode: 'priority', admissionBadge: 'KV Lottery / Priority',
+        admissionCriteria: 'Uniform KVS Priority 1–5 + 25% RTE lottery. Age: 6 to <8 yrs as on 31 Mar.',
+        rating: 4.4, ratingSource: 'KVS Results',
+        reviewPros: '100% Class X pass rate (2024–25 & 2025–26), Digital Language Lab, Scouts & Guides, regional medals in Kabaddi/Swimming/Boxing.',
+        reviewCons: '9.8 km away (right at edge of 10 km limit); tough Cat 5 civilian entry.',
+        tags: ['sports'],
+        feeProgression: [['Class 1–2', '₹6,000/yr'], ['Class 3–8', '₹7,200/yr'], ['Class 11–12 Sci (Boys)', '₹12,000–₹12,600/yr']],
+        breakdown: [['Admission', '₹25'], ['VVN (Class 1)', '₹500 / mo']],
+        highlights: 'KV Code 1227 (affil. 1100009); strong sports & board track record.',
+        sources: [{ label: 'Official Fee Page', url: 'https://begpune.kvs.ac.in/en/fee-structure/' }]
+      },
+      // --- EXTENDED RADIUS (>10 KM, WITH KHARADI / EON / BNY BUS CHECK) ---
+      {
+        id: 'lexicon-wagholi', name: 'The Lexicon International School, Wagholi', location: 'Wagholi / Kesnand',
+        locality: 'Lexicon Estate, Pune–Nagar Hwy, Wagholi', distance: 14.6, category: 'Private', boards: ['CBSE'],
+        website: 'https://wagholi.lexiconedu.in/', feeYear: '2026–27 (Official)', annualFee: 88574, annualFeeDisplay: '₹88,574',
+        firstYearTotal: 108574, feeLocked: false, refundableDeposit: 0, str: 20, strText: '20:1',
+        busStatus: 'kharadi', busText: 'Yes — school buses operate along Nagar Hwy; parent reviews specifically note daily commute from Kharadi (confirm Evolvus/BNY stop).',
+        admissionMode: 'assessment', admissionBadge: 'Form + Policy Rules',
+        admissionCriteria: 'Nursery–XII CBSE (affil. 1130282). One-time admission fee ₹20,000 for new admissions. Confirm AY 2028–29 draw/interaction rules directly.',
+        rating: 4.6, ratingSource: 'Google (280)',
+        reviewPros: 'Praised by parents for approachable teachers, experiential learning, monthly "Buzz" updates, and coding from Class 1.',
+        reviewCons: 'Heavy Pune–Nagar Highway traffic during peak hours; 14.6 km commute from Central Kharadi.',
+        tags: ['sports', 'stem'],
+        feeProgression: [
+          ['Class 1 (Batch 2026–36)', '₹88,574/yr (Term ₹12,653 + Tuition ₹75,921)'],
+          ['Class 1 Year 2 proj.', '₹1,17,139/yr (official schedule)'],
+          ['One-time Admission', '₹20,000 (new admission)']
+        ],
+        breakdown: [
+          ['Tuition Fee (Class 1)', '₹75,921 / yr'],
+          ['Term Fee (Class 1)', '₹12,653 / yr'],
+          ['One-time Admission', '₹20,000']
+        ],
+        highlights: 'Well-known CBSE flagship on Nagar Hwy (Class 1–4: 9:00 AM–3:00 PM). Strong brand with active Kharadi parent base.',
+        sources: [
+          { label: 'Official Admission Policy', url: 'https://wagholi.lexiconedu.in/admission-policy/' },
+          { label: 'Justdial Reviews', url: 'https://www.justdial.com/Pune/The-Lexicon-International-School-Near-Ivy-Estate-Wagholi/020PK007595_BZDET/reviews' }
+        ]
+      },
+      {
+        id: 'sanskriti-wagholi', name: 'Sanskriti School, Wagholi Campus', location: 'Wagholi / Kesnand',
+        locality: 'Wagholi, Pune–Nagar Road', distance: 14.5, category: 'Private', boards: ['CBSE'],
+        website: 'https://sanskritischoolpune.org/campuses/wagholi/', feeYear: '2026–27 (Est.)', annualFee: 50000, annualFeeDisplay: '₹50,000 – ₹75,204',
+        firstYearTotal: 50000, feeLocked: false, refundableDeposit: 0, str: 17, strText: '17:1',
+        busStatus: 'available', busText: 'Yes — school buses with live tracking app & female attendant ("Taae") on every bus. Confirm Kharadi / BNY stop.',
+        admissionMode: 'assessment', admissionBadge: 'Merit / Vacancy',
+        admissionCriteria: '2026–27 seats noted as against cancellation/withdrawal only. Watch Sept–Dec 2027 window for AY 2028–29.',
+        rating: 4.5, ratingSource: 'Parent Portals',
+        reviewPros: 'Strong board outcomes (100% pass, 35.2% above 90%, 82.3% batch avg), caring teachers, low turnover, large sports ground, daycare 11 AM–6 PM.',
+        reviewCons: '14.5 km distance along busy Nagar Road can make morning commute hectic.',
+        tags: ['sports', 'low_str', 'holistic', 'daycare'],
+        feeProgression: [
+          ['Class 1 (Ezyschooling)', '₹50,000/yr (₹4,167/mo)'],
+          ['Class 1 (UniApply)', '₹75,204/yr (₹6,267/mo)'],
+          ['Higher Grades', 'Confirm official 2027–28 sheet']
+        ],
+        breakdown: [
+          ['Recurring Tuition (Class 1)', '₹50,000 – ₹75,204 / yr'],
+          ['Transport / Uniform / Meals', 'Separate (optional daycare extra)']
+        ],
+        highlights: 'High-value CBSE school (Class I–X: 8:00 AM–2:00 PM Mon–Thu, Fri till 3 PM) praised for values, academics, and attentive bus staff.',
+        sources: [
+          { label: 'Official Site', url: 'https://sanskritischoolpune.org/campuses/wagholi/' },
+          { label: 'Ezyschooling Fees', url: 'https://ezyschooling.com/school/sanskriti-school-wagholi-pune/fees-structure' }
+        ]
+      },
+      {
+        id: 'st-marys-camp', name: "St. Mary's School, Camp", location: 'Camp / Yerawada',
+        locality: '5B, General Bhagat Marg, Camp', distance: 10.5, category: 'Private', boards: ['ICSE'],
+        website: 'https://www.smspune.com/', feeYear: '2025–26 (Est.)', annualFee: 168000, annualFeeDisplay: '₹1,68,000 – ₹2,50,000',
+        firstYearTotal: 273600, feeLocked: false, refundableDeposit: 25000, str: 30, strText: '30:1',
+        busStatus: 'unverified', busText: 'No direct Kharadi / BNY bus verified — confirm private van/school transport directly.',
+        admissionMode: 'assessment', admissionBadge: 'Selective Entry',
+        admissionCriteria: 'LKG–XII ICSE/ISC (affil. MA037). Primary entry points: Nursery, Prep (Boys), Std 1 (Girls). Confirm boys Class 1 vacancies.',
+        rating: 4.5, ratingSource: 'Legacy ICSE',
+        reviewPros: 'Historic Pune ICSE/ISC legacy school, strong academics, discipline, basketball/football, and music/arts.',
+        reviewCons: '10.5 km away in Camp; older parent reviews cite competitive admissions and limited transparent communication.',
+        tags: ['sports', 'holistic'],
+        feeProgression: [
+          ['Primary / Secondary (est.)', '₹1,68,000 – ₹2,50,000/yr'],
+          ['One-time Admission (est.)', '₹80,000 + ₹25,000 sec.']
+        ],
+        breakdown: [
+          ['Annual Tuition (est.)', '₹1,68,000 – ₹2,50,000 / yr'],
+          ['One-time Admission (est.)', '₹80,000'],
+          ['Security Deposit (est.)', '₹25,000']
+        ],
+        highlights: 'Iconic CISCE school in Camp (just over 10 km from Evolvus). Separate boys (7:20 AM–1:25 PM) & girls (7:30 AM–1:55 PM) timings.',
+        sources: [
+          { label: 'Official Site', url: 'https://www.smspune.com/' },
+          { label: 'SchoolsUniverse', url: 'https://www.schoolsuniverse.com/school/st-marys-school-pune' }
+        ]
+      }
+    ];
+
+    const COLLECTIVE_REVIEWS = {
+  "eon-gyanankur": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Yellow Slate 5.0/5 (5) · Justdial (48 reviews)",
+    "complaints": "Exorbitant fee structure & limited extracurriculars; reports of late private vans without bus attendants.",
+    "official": "CBSE Affil. 1130699 · 42+ teaching staff entries listed on official site.",
+    "mpdUrl": "https://pdeaeonschool.edu.in/staff-list/"
+  },
+  "euroschool-kharadi": {
+    "reddit": "Mixed: \"costly and fancy, good infra not sure about education\"; reports crowding, frequent teacher rotation & 35:1 STR (no sibling/twin discount). Current parents still say \"kids are happy.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1y42cmh/need_honest_reviews_schools_in_wagholi_kharadi/",
+    "portals": "Google 4.5/5 (880) · SchoolScout 4.1/5",
+    "complaints": "High fee with no sibling discount, crowded sections, frequent teacher turnover.",
+    "official": "CBSE Affil. 1131347 (valid 2026–2031) · Principal Afreen Irfan Shaikh · Approved 70 sections (40/section max).",
+    "mpdUrl": "https://www.euroschoolindia.com/ESMandatoryPublicDisclosure/mpd-kharadi/section-increase-approval-letter.pdf"
+  },
+  "kothari-kharadi": {
+    "reddit": "Mar 2025 thread slammed former principal (money-minded, 14% hike, staff churn). Update (Jul 2025–Nov 2026): \"new principal and they are really shaping up\" + positive competency-based CBSE feedback.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1jl3wpy/kothari_international_school_kharadi_pathetic/",
+    "portals": "Google 4.6/5 (729) · Justdial 4.5/5 (761)",
+    "complaints": "Withdrawal fee disputes, perception of profit focus, past principal friction.",
+    "official": "MPD PDF published (UDISE 27251700533, est. 2016).",
+    "mpdUrl": "https://kispune.com/wp-content/uploads/2026/07/mandatory-disclosure-kis-pune.pdf"
+  },
+  "victorious-kidss": {
+    "reddit": "Jul 2026 comment: \"I have heard Kharadi one is average but highly overpriced.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1uxez6y/suggest_good_schools_in_pune_and_which_curriculum/",
+    "portals": "SchoolScout 4.6/5 · Justdial 4.2/5 (351)",
+    "complaints": "Very expensive; older reviews cite leadership/academic gripes.",
+    "official": "IB World School (PYP, MYP; est. 1997) · 37,500 sq ft indoor stadium; 2020 MYP world topper (56/56).",
+    "mpdUrl": "http://www.victoriouskidsseducares.org/"
+  },
+  "orchids-kharadi": {
+    "reddit": "Cited in Nov 2026 thread (~₹1.2L quoted). Brand-wide r/pune caution from Chinchwad branch fee dispute (pulling kids from class).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1xskb2l/new_to_pune_recommendations_for_cbse_schools/",
+    "portals": "Google 2.1/5 (7) · Justdial 2.8/5 (21)",
+    "complaints": "Low Google rating (7 reviews): missing school bag/accountability alert; brand-level corporate/fee complaints.",
+    "official": "Separate Kharadi CBSE affiliation/MPD not found online (nearby Wadgaon Sheri branch is 1131588). Verify in person.",
+    "mpdUrl": ""
+  },
+  "pdea-kharadi": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Only school-hosted parent reviews surfaced; no Ezyschooling/SchoolScout rating.",
+    "complaints": "Limited independent online reviews — visit campus directly.",
+    "official": "UDISE 27251700521 · MPD page updated Aug 2025 (CBSE Affiliation No. field blank in snippet).",
+    "mpdUrl": "https://pdeaspschool.edu.in/mandatory-public-disclosures/"
+  },
+  "silver-bell-tree": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Google 4.6/5 (97) · Yellow Slate 4.8/5 (45)",
+    "complaints": "No major negative themes surfaced; note at least one 5★ Google review is written by a teacher.",
+    "official": "Board conflict: Google Maps says CBSE, Yellow Slate says ICSE/Montessori. Affiliation no. not found online.",
+    "mpdUrl": ""
+  },
+  "marathon-kharadi": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Google 4.5/5 (210)",
+    "complaints": "No negative complaints surfaced in snippets.",
+    "official": "No official website, affiliation no., or MPD URL indexed — verify in person.",
+    "mpdUrl": ""
+  },
+  "kv3-9brd": {
+    "reddit": "No KV No. 3-specific r/pune thread found.",
+    "redditUrl": "",
+    "portals": "Limited portal reviews (central govt school).",
+    "complaints": "Strict KVS Priority 1–5 & RTE lottery for civilians.",
+    "official": "CBSE Affil. 1100034 · KV Code 1225 · ~45 staff (10 PGT, 14 TGT, 16 PRT).",
+    "mpdUrl": "https://no3pune.kvs.ac.in/en/staff-details/"
+  },
+  "afs-chandan-nagar": {
+    "reddit": "Strongly praised (Jul 2025): \"If you can get admission into AFS Chandan Nagar...\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Defense school — limited public portal ratings.",
+    "complaints": "Reduced civilian intake is the main hurdle.",
+    "official": "CBSE Affil. 1180009 · Code 34075 · Claims 100% Board Results (2025–26; #1 pan-India AFS Class XII, #2 Class X).",
+    "mpdUrl": "https://afscn.edu.in/disclosure/status-of-affiliation-cbse/"
+  },
+  "new-wisdom": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Justdial 4.1/5 (158, nearby listing)",
+    "complaints": "1★ reviews flag management behavior, extra fees, no outdoor playground/field.",
+    "official": "No official website, affiliation no., or MPD URL indexed.",
+    "mpdUrl": ""
+  },
+  "podar-wagholi": {
+    "reddit": "Linked in Jul 2025 thread; no detailed parent verdict.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Google 4.2/5 (404) · Justdial 4.1/5 (599)",
+    "complaints": "Recent 1★ Justdial cites rude principal/teacher behavior & unresponsive bus/admin staff; canteen pending.",
+    "official": "CBSE Affil. 1130577 · UDISE 27250508639 · Est. 2013.",
+    "mpdUrl": "https://www.podareducation.org/school/wagholi/mandatory-disclosure-wagholi"
+  },
+  "wellington-college": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Edoovi: Infra 4.7, Facilities 4.5, Academics 4.4, Safety 4.0",
+    "complaints": "Ultra-premium fee bracket (no negative review alerts surfaced).",
+    "official": "IGCSE + IB Diploma Programme (British international curriculum; MPD not required).",
+    "mpdUrl": "https://pune.wellingtoncollege.in/ib-diploma-programme"
+  },
+  "dhole-patil": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Justdial (242 reviews)",
+    "complaints": "1–3★ cite 40/class, disinterested teachers, hygiene/security concerns, ₹10K advance refund dispute.",
+    "official": "CBSE Affil. 1131167 · Code 31153 · 86 teachers (1:1.5 ratio) · 10,000 sq m campus.",
+    "mpdUrl": "https://dpse.edu.in/mandatory-public-disclosures/"
+  },
+  "oxford-world": {
+    "reddit": "Passing mention only (\"Opp to Panchshil\").",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Justdial 4.2/5 (119)",
+    "complaints": "Few detailed text reviews online.",
+    "official": "CBSE Affil. 1131170 · Code 31156.",
+    "mpdUrl": "https://owsworldschool.com/mandatory-public-disclosure/"
+  },
+  "cp-goenka-wagholi": {
+    "reddit": "Jul 2025: \"good but very less sports.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Justdial 4.3/5 (220)",
+    "complaints": "Fee refund refusal on early cancellation, high fees, limited sports/extracurriculars & parking.",
+    "official": "Wagholi MPD not surfaced online (only Ulwe Navi Mumbai 1131590 exists — confirm Wagholi affiliation directly).",
+    "mpdUrl": ""
+  },
+  "orbis-tos1": {
+    "reddit": "Jul 2025: \"keshav nagar one is good\" — but \"way from kharadi to Orbis is very polluted in afternoons.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Ezyschooling listed (24:1 STR) · Pooled Justdial 4.1/5 (597)",
+    "complaints": "Approach road pollution/traffic; older Mundhwa complaints on transport & uniform quality.",
+    "official": "CBSE Affil. 1130390 · Code 30456 · Class X 100% pass (137 students) · 67 classrooms.",
+    "mpdUrl": "https://www.theorbisschool.com/keshav-nagar-pune/mandatory-disclosure"
+  },
+  "orbis-tos2": {
+    "reddit": "No separate TOS 2 review (r/pune distinguishes newer campus from TOS 1).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Justdial (Mundhwa) 4.1/5 (597)",
+    "complaints": "Recent 1★ (5 mo ago) alleges high fees, subpar teachers & unresponsive staff.",
+    "official": "CBSE Affil. 1130749 · Code 30656 · Class X 99.28%* pass (138/139).",
+    "mpdUrl": "https://www.theorbisschool.com/mundhwa-pune/mandatory-disclosure"
+  },
+  "symbiosis-intl": {
+    "reddit": "Jul 2026: \"good school... superb college counselling department\" — though commenter \"wasn't a fan of the kind of kids\" (peer culture).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1uuxhhe/best_ibigcse_schools/",
+    "portals": "SchoolScout 4.5/5 · Ezyschooling 4.0/5 (2)",
+    "complaints": "High IB fee; peer-group fit mixed per r/pune.",
+    "official": "IB Code 002798 · CIE IN469 · CEEB 671087 · UCAS 42742 (est. 2005).",
+    "mpdUrl": "https://www.symbiosisinternationalschool.net/assets/pdf/SIS%20School%20Profile%202025-26.pdf"
+  },
+  "afs-viman-nagar": {
+    "reddit": "Aug 2026: \"ok option, academically not so great record.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1vnkjjm/need_help_selecting_school_for_2yr_old_near/",
+    "portals": "Ezyschooling listed (0 reviews)",
+    "complaints": "Mixed academic perception vs. AFS Chandan Nagar; tough civilian entry.",
+    "official": "CBSE Affil. 1180004 (valid till Mar 2030) · Code 34034 · 51 teachers, 1,195 students.",
+    "mpdUrl": "https://www.airforceschoolpune.ac.in/"
+  },
+  "rosary-viman-nagar": {
+    "reddit": "MAJOR RED FLAG (Oct 2026 thread): severe teacher turnover & unpaid salaries, ~60:1 classes, weak library/lab/PE, poor canteen & washrooms.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1x0123p/rosary_school_viman_nagar/",
+    "portals": "Google 4.2/5 (255, \"New Management\") · Ezyschooling (0 reviews)",
+    "complaints": "Contrast between 4.2★ Google score and serious Oct 2026 r/pune allegations.",
+    "official": "Board conflict: Ezyschooling lists State Board vs. Maps CBSE tag. No affiliation/MPD surfaced.",
+    "mpdUrl": ""
+  },
+  "hind-english-viman": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Ezyschooling listed (0 reviews) · Justdial (0 ratings)",
+    "complaints": "Virtually no independent online reviews.",
+    "official": "No CBSE affiliation number or MPD page found online.",
+    "mpdUrl": ""
+  },
+  "st-arnolds": {
+    "reddit": "Jul 2025 alumnus: \"I was at St.Arnold's from LKG to 10th. It's a very good school.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Ezyschooling listed (0 reviews)",
+    "complaints": "Seats tight (Class 1 currently closed for 2026–27).",
+    "official": "CBSE affiliated; Principal Fr. Sunil Menezes, SVD. (MPD nav link exists, tables not indexed).",
+    "mpdUrl": "https://www.arnoldcentralschool.org/"
+  },
+  "sfds-wadgaon-sheri": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "AcadSetu / Ezyschooling listed (minimal online reviews)",
+    "complaints": "Christian minority unaided school (afternoon primary shift).",
+    "official": "Maharashtra State Board (SSC) recognized minority school (Fransalian Society).",
+    "mpdUrl": ""
+  },
+  "orchids-wadgaon": {
+    "reddit": "Positive branch review (Jul 2025): \"cool and pleasant. CBSE core with real hands on...\" (Note: separate Chinchwad branch had Nov 2025 fee-pressure complaint.)",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mdl1tw/why_is_it_so_hard/",
+    "portals": "Google 4.6/5 (240)",
+    "complaints": "Minor note to focus more on communication skills; watch corporate brand policies.",
+    "official": "CBSE Affil. 1131588 (listed on Maps title; no MPD PDF surfaced).",
+    "mpdUrl": "https://www.orchidsinternationalschool.com/pune-branches/wadgaon-sheri"
+  },
+  "bishops-kalyani-nagar": {
+    "reddit": "Mixed: Sep 2026 notes balanced socioeconomic crowd; Dec 2026 warns of tough/toxic vibe for girls, though alumni praise activities & music.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "SchoolMyKids 4.3/5 (28) · Justdial 4.1/5 (571)",
+    "complaints": "Large classes, sports nepotism claims, high-pressure exam culture, snobbish staff.",
+    "official": "CISCE / ICSE Code MA087 (est. 2003, Nursery–XII).",
+    "mpdUrl": ""
+  },
+  "lexicon-kalyani-nagar": {
+    "reddit": "May 2026 teacher thread flags 1-month salary deposit & poor work-life balance; Dec 2026 parent warns: \"Avoid Lexicon at all — homework/exam burden on parents.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1taxx3f/lexicon_school_teacher_job_asking_for_5k_deposit/",
+    "portals": "Justdial 4.3/5 (633, recent dip) · SchoolScout 4.2/5",
+    "complaints": "Google reviews reportedly disabled; 1★ Justdial cite dirty washrooms, water shortage, rude admin, bullying.",
+    "official": "CBSE Affil. 1130609 · Code 30582 · 3,735 sq m campus, 34 classrooms.",
+    "mpdUrl": "https://kalyaninagar.lexiconedu.in/mandatory-disclosure/"
+  },
+  "finland-intl": {
+    "reddit": "RED FLAG (Jul 2026): \"FIS in Pune is dead, steer clear.\" Notes scaled-back Finnish staff.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1uuxhhe/best_ibigcse_schools/",
+    "portals": "SchoolScout 4.3/5 · Edustoke 4.1/5 (6)",
+    "complaints": "Tiny enrollment (23 students listed on Edustoke) & unverified permanent board affiliation.",
+    "official": "Edustoke lists \"To be affiliated to International Board\" — verify accreditation before paying.",
+    "mpdUrl": ""
+  },
+  "nagarvala-day": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "SchoolScout 4.7/5 · Ezyschooling (0 reviews)",
+    "complaints": "Few critical reviews online; traditional SSC curriculum.",
+    "official": "Maharashtra State Board (SSC), est. 1947 (Dr. Mrs. Erin N. Nagarvala School).",
+    "mpdUrl": ""
+  },
+  "vibgyor-magarpatta": {
+    "reddit": "Aug 2025: visiting parent preferred \"Vibgyor Magarpatta and Euro School Kharadi\" over Billabong.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mpnka7/moving_to_pune_kids_school_admission_question/",
+    "portals": "Google 4.5/5 (122) · Ezyschooling (0 reviews)",
+    "complaints": "High annual fee (₹2.6L–₹2.8L/yr).",
+    "official": "CBSE SARAS 7.0 Affil. 1131527 (valid 2027–2032) · Principal Chaitali Abhijeet Pise.",
+    "mpdUrl": "https://saras.cbse.gov.in/SARAS/AffiliatedList/AfflicationDetails/1131527"
+  },
+  "knowledge-habitat": {
+    "reddit": "Positive (Oct 2025 & Dec 2026): top-5 pick (\"good teachers & infra\"); own building, CBSE till 12th, \"pretty happy with it\" (high waitlist).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "Ezyschooling 4.0/5 (1)",
+    "complaints": "Value for money rated 3.0; tough waitlist.",
+    "official": "CBSE Affil. 1130867 · Code 30796 · Class X & XII 100% pass every year (2019–2026; 44–47% >90% in X).",
+    "mpdUrl": "https://theknowledgehabitat.com/schools/pune/disclosure"
+  },
+  "mentor-magarpatta": {
+    "reddit": "Mentioned in Nov 2026 twin thread (₹2K readiness fee noted); no full parent verdict yet.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1y42cmh/need_honest_reviews_schools_in_wagholi_kharadi/",
+    "portals": "No rated review pages surfaced on Ezyschooling/SchoolScout.",
+    "complaints": "Confirm parent feedback on ground.",
+    "official": "CBSE Affil. 1131255 · Code 31242 · 37 teachers (1.5 ratio) · 30,300 sq m township ground.",
+    "mpdUrl": "https://www.mentorinternationalschool.com/mpd/"
+  },
+  "billabong-hadapsar": {
+    "reddit": "Mixed: Jul 2025 OP finalized Billabong Amanora; Aug 2025 visitor said \"nearby area & infra not as good as Vibgyor Magarpatta & Euro.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1mpnka7/moving_to_pune_kids_school_admission_question/",
+    "portals": "Google 4.5/5 (197)",
+    "complaints": "Approach area & infrastructure perception vs. Magarpatta rivals.",
+    "official": "CBSE Affil. 1131245 (up to 12th) · Cambridge Lower Secondary IA263.",
+    "mpdUrl": "https://www.billabonghighschool.com/cbse-school-amanora-hadapsar-pune/mandatory-public-disclosure/"
+  },
+  "giis-hadapsar": {
+    "reddit": "Older thread warns new campuses struggle managing senior batches.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/mlj658/whats_your_opinion_about_global_international/",
+    "portals": "Justdial 4.1/5 (23)",
+    "complaints": "1★ complain of inexperienced teachers, limited facilities, admission fee refund refusal.",
+    "official": "RED FLAG: Official disclosure page lists Affiliation No.: NA in snippet — verify status before applying.",
+    "mpdUrl": "https://globalindianschool.org/pune/hadapsar-mandatory-public-disclosure/"
+  },
+  "amanora-hadapsar": {
+    "reddit": "Positive alum feedback (Dec 2026): \"good balance of academics & extra curriculars... nice infrastructure.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "No rated review pages surfaced on Ezyschooling/SchoolScout.",
+    "complaints": "Large batch campus (121 classrooms).",
+    "official": "CBSE Affil. 1130452 · Code 30369 · 186 teachers · Class X (313/313) & XII 100% pass (2020–2025).",
+    "mpdUrl": "https://amanoraschool.edu.in/public-mandatory-disclosure"
+  },
+  "wisdom-world-hadapsar": {
+    "reddit": "Positive in Feb 2024 & Dec 2026 threads (\"Wisdom is good from what I've heard\").",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "Google 4.0/5 (159) · SchoolScout 4.3/5 · Justdial 4.0/5 (225)",
+    "complaints": "1★ Justdial cite non-refundable admission fees, 40 kids/class, heavy holiday load & bias complaints.",
+    "official": "ICSE (CISCE), est. 2015 · CISCE code not indexed online.",
+    "mpdUrl": "https://www.wisdomworldschool.in/"
+  },
+  "podar-hadapsar": {
+    "reddit": "No Hadapsar-specific thread (general mixed Podar brand mentions).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1i2kmqi/want_to_know_about_a_good_school_for_a_7th_grader/",
+    "portals": "Google 4.7/5 (151) · Justdial 4.6/5 (164)",
+    "complaints": "Poor surrounding approach roads, extra sports fees, frequent monthly testing complaint.",
+    "official": "CBSE Affil. 1131517 · Code 31514 · 22 teachers (1:1.5 ratio) · Est. 2022.",
+    "mpdUrl": "https://www.podareducation.org/school/hadapsar/school-information-hadapsar"
+  },
+  "pawar-public-amanora": {
+    "reddit": "Dec 2026: alum recommends PPS Hadapsar, OP replies \"heard bad reviews for PPS\" (no specifics).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "Yellow Slate 4.3/5 (74) · Ezyschooling 4.0/5 (2)",
+    "complaints": "Lottery-based admission; limited itemized complaints surfaced.",
+    "official": "CISCE / ICSE Affiliation No. MA 128.",
+    "mpdUrl": "https://pawarpublicschool.com/hadapsar/index.php/media-gallery/photo-gallery?view=article&id=30:affiliations&catid=2"
+  },
+  "lexicon-hadapsar": {
+    "reddit": "Strong negative r/pune sentiment (Feb 2024 & Dec 2026): \"overworked staff\", \"Avoid Lexicon at all — homework/exam burden on parents.\"",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1alw0y0/corrupt_private_schools_in_pune/",
+    "portals": "Google 4.8/5 (365) · Justdial 4.5/5 (602)",
+    "complaints": "1★ Justdial allege C2B focus solely for Google ratings, harsh punishments & security concerns.",
+    "official": "CBSE Affil. 1130583 · Code 30597 · UDISE 27250501934 · 44 classrooms.",
+    "mpdUrl": "https://hadapsar.lexiconedu.in/mandatory-disclosure/"
+  },
+  "narayana-hadapsar": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Google 4.6/5 (96) · Justdial 4.5/5 (124)",
+    "complaints": "2★ Justdial flag \"9 hours of school for kids\" & poor/unhelpful transport dept.",
+    "official": "CBSE Affil. 1131636 (MPD page still shows blank fields; campus area inconsistent).",
+    "mpdUrl": "https://www.narayanaschools.in/maharashtra/pune-amanora/cbse-mandatory-disclosure"
+  },
+  "sadhana-hadapsar": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Google 4.2/5 (218) · SchoolScout 4.4/5 · Justdial 4.1/5 (398)",
+    "complaints": "Heavy arrival/dispersal congestion; admission seat scarcity.",
+    "official": "Maharashtra State Board (SSC), est. 1994 · UDISE 27251700113 (no official site).",
+    "mpdUrl": ""
+  },
+  "kalyani-manjari": {
+    "reddit": "Recommended in Jul 2026 thread (no red flags found).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1uxez6y/suggest_good_schools_in_pune_and_which_curriculum/",
+    "portals": "Justdial 4.0/5 (145) · theSchool.review listed (0 reviews)",
+    "complaints": "1★ Justdial cite security/faculty complaints on isolated reviews.",
+    "official": "CBSE Affil. 1130643 · Code 30588 · 154 teachers · 35,550 sq m · Class X (120/120) & XII 100% pass every yr.",
+    "mpdUrl": "https://www.thekalyanischool.com/the-kalyani-school-pune-mandatory-public-disclosure-appendix-ix"
+  },
+  "pune-intl-tingre": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Google 4.2/5 (63) · Justdial 3.9/5 (266)",
+    "complaints": "Justdial flags faculty qualifications, limited sports, hygiene & maintenance issues.",
+    "official": "CBSE Affil. 1131128 (Buddhist Minority status).",
+    "mpdUrl": "https://www.puneinternationalschool.in/document.php"
+  },
+  "kv2-afs": {
+    "reddit": "No KV No. 2-specific thread (general advice: KVs strong if eligible).",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1i2kmqi/want_to_know_about_a_good_school_for_a_7th_grader/",
+    "portals": "Justdial 4.2/5 (182)",
+    "complaints": "Several TGT/PRT/WET/PHE staff vacancies noted on Jun 2026 roster.",
+    "official": "KV Code 1224 · Class XII 2025–26: 58/58 (100%).",
+    "mpdUrl": "https://no2puneafs.kvs.ac.in/en/staff-details/"
+  },
+  "kv1-afs": {
+    "reddit": "No KV No. 1-specific thread found.",
+    "redditUrl": "",
+    "portals": "Limited portal ratings verified for Pune campus.",
+    "complaints": "Strict KVS Priority 1–5 & RTE lottery.",
+    "official": "KV Code 1223 · CBSE Affil. 1100010 · Code 34033 · UDISE 27251500415.",
+    "mpdUrl": "https://no1afspune.kvs.ac.in/en/cbse-mandatory-public-disclosure/"
+  },
+  "aps-ghorpadi": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Justdial 4.2/5 (593)",
+    "complaints": "Restricted primarily to army personnel kids; Google Maps pin shows TEMPORARILY_CLOSED (verify).",
+    "official": "CBSE Affil. 1180005 (AWES, valid 2025–2030) · Principal Anshu Anand.",
+    "mpdUrl": "https://saras.cbse.gov.in/SARAS/AffiliatedList/AfflicationDetails/1180005"
+  },
+  "kv-sc": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "Justdial 4.3/5 (631)",
+    "complaints": "Tough Cat 5 civilian entry; 8.8 km commute.",
+    "official": "KV Code 1222 · CBSE Affil. 1100012 · Code 34026 · 2025–26: Class X & XII both 100% pass.",
+    "mpdUrl": "https://scpune.kvs.ac.in/en/"
+  },
+  "kv-beg": {
+    "reddit": "No r/pune mention found.",
+    "redditUrl": "",
+    "portals": "SchoolMyKids 4.6/5 (72)",
+    "complaints": "9.8 km away; tough Cat 5 civilian entry.",
+    "official": "KV Code 1227 · CBSE Affil. 1100009.",
+    "mpdUrl": "https://begpune.kvs.ac.in/en/"
+  },
+  "lexicon-wagholi": {
+    "reddit": "Nov 2026 twin thread: praised for stage confidence & public speaking; notes \"mixed reviews on large batch sizes & teacher turnover.\" (See also general Lexicon warnings.)",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1y42cmh/need_honest_reviews_schools_in_wagholi_kharadi/",
+    "portals": "Google 4.6/5 (281) · Justdial 4.4/5 (2,088)",
+    "complaints": "1★ Justdial cite no study leave, last-minute syllabus hikes, tiring Saturday classes, Nagar Hwy traffic.",
+    "official": "CBSE Affil. 1130282 · Code 30303 · 146 teachers (1:22 ratio) · 11,800 sq m, 95 classrooms.",
+    "mpdUrl": "https://wagholi.lexiconedu.in/mandatory-disclosure/"
+  },
+  "sanskriti-wagholi": {
+    "reddit": "Nov 2026 OP #1 pick: values, competency-based learning, KG–10 parent satisfaction. Red flags: lottery-only, mandatory bus (~₹1,800/mo), 0.5 km bad road + adjacent construction.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1y42cmh/need_honest_reviews_schools_in_wagholi_kharadi/",
+    "portals": "Justdial 3.8/5 (73)",
+    "complaints": "Opaque lottery rejection after ₹950 fee, strict slot-only entry, Nagar Rd commute.",
+    "official": "CBSE Affil. 1130947 (Sanskriti Shiksha Society).",
+    "mpdUrl": "https://sanskritischoolpune.org/mandatory-documents/"
+  },
+  "st-marys-camp": {
+    "reddit": "Dec 2026: \"Bishop's Camp if boy or Mary's if girl.\" No red flags surfaced.",
+    "redditUrl": "https://www.reddit.com/r/pune/comments/1yabu3c/need_genuine_feedback_from_parents_about_these/",
+    "portals": "Justdial 4.1/5 (757) · Ezyschooling 4.0/5 (2)",
+    "complaints": "Selective legacy admission & no verified Kharadi bus.",
+    "official": "CISCE / ICSE Code MA037 (est. 1866).",
+    "mpdUrl": "https://www.smspune.com/"
+  }
+};
+
+    const state = {
+      tab: 'directory',
+      viewMode: 'cards',
+      location: 'ALL',
+      search: '',
+      category: 'ALL',
+      admission: 'ALL',
+      bus: 'ALL',
+      sort: 'dist_asc',
+      maxBudget: 1500000,
+      maxDist: 999,
+      escalation: 15,
+      boards: new Set(),
+      tags: new Set(),
+      shortlistOnly: false,
+      hideUnverifiedFee: false,
+      shortlist: new Set(),
+      compare: new Set(),
+      activeModalId: null
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('kharadi_schools_shortlist_v2') || '[]');
+      if (Array.isArray(saved)) saved.forEach(id => state.shortlist.add(id));
+    } catch (e) {}
+
+    function saveShortlist() {
+      try { localStorage.setItem('kharadi_schools_shortlist_v2', JSON.stringify(Array.from(state.shortlist))); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function formatINR(num) {
+      if (num === null || num === undefined || Number.isNaN(num)) return 'Unpublished';
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function formatLakhs(num) {
+      if (num === null || num === undefined || Number.isNaN(num)) return '—';
+      if (num >= 100000) return '₹' + (num / 100000).toFixed(2) + 'L';
+      return '₹' + Math.round(num / 1000) + 'K';
+    }
+
+    function getProjectedFee(s) {
+      if (s.annualFee === null) return null;
+      if (s.feeLocked || s.category === 'KV') return s.annualFee;
+      return Math.round(s.annualFee * (1 + state.escalation / 100));
+    }
+
+    function getProjectedFirstYear(s) {
+      if (s.firstYearTotal === null) return null;
+      if (s.feeLocked || s.category === 'KV' || s.annualFee === null) return s.firstYearTotal;
+      return Math.round(s.firstYearTotal + (getProjectedFee(s) - s.annualFee));
+    }
+
+    function renderLocationBar() {
+      const bar = document.getElementById('locationBar');
+      bar.innerHTML = LOCATIONS.map(loc => {
+        const count = loc === 'ALL' ? SCHOOLS.length : SCHOOLS.filter(s => s.location === loc).length;
+        if (loc !== 'ALL' && count === 0) return '';
+        const active = state.location === loc;
+        return `<button data-loc="${loc}" type="button" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${active ? 'loc-active' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'}">${loc === 'ALL' ? 'All Areas' : loc} <span class="opacity-70 ml-0.5">${count}</span></button>`;
+      }).join('');
+    }
+
+    function getMapQuery(s) {
+      return `${s.name}, ${s.locality}, Pune, Maharashtra`;
+    }
+    function getMapUrl(s) {
+      return s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getMapQuery(s))}`;
+    }
+    function getDirectionsUrl(s) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Majestique Evolvus, Ashoka Nagar, Kharadi, Pune, Maharashtra')}&destination=${encodeURIComponent(getMapQuery(s))}`;
+    }
+
+    function getFilteredSchools() {
+      const q = state.search.trim().toLowerCase();
+      let list = SCHOOLS.filter(s => {
+        if (state.shortlistOnly && !state.shortlist.has(s.id)) return false;
+        if (state.location !== 'ALL' && s.location !== state.location) return false;
+        if (state.category !== 'ALL' && s.category !== state.category) return false;
+        if (state.admission !== 'ALL' && s.admissionMode !== state.admission) return false;
+        if (s.distance > state.maxDist) return false;
+        if (state.bus === 'AVAILABLE' && s.busStatus === 'unverified') return false;
+        if (state.bus === 'KHARADI' && s.busStatus !== 'kharadi') return false;
+        if (state.boards.size > 0 && !s.boards.some(b => state.boards.has(b))) return false;
+        if (state.tags.size > 0 && !Array.from(state.tags).every(t => s.tags.includes(t))) return false;
+
+        const proj = getProjectedFee(s);
+        if (state.hideUnverifiedFee && proj === null) return false;
+        if (proj !== null && proj > state.maxBudget) return false;
+
+        if (q) {
+          const cr = COLLECTIVE_REVIEWS[s.id] || {};
+          const hay = [s.name, s.location, s.locality, s.boards.join(' '), s.category, s.admissionCriteria, s.reviewPros, s.reviewCons, s.highlights, cr.reddit || '', cr.portals || '', cr.complaints || '', cr.official || ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === 'dist_asc') return a.distance - b.distance;
+        if (state.sort === 'rating_desc') return (b.rating || 0) - (a.rating || 0);
+        if (state.sort === 'fee_asc') {
+          const fa = getProjectedFee(a), fb = getProjectedFee(b);
+          if (fa === null && fb === null) return 0;
+          if (fa === null) return 1;
+          if (fb === null) return -1;
+          return fa - fb;
+        }
+        if (state.sort === 'fee_desc') {
+          const fa = getProjectedFee(a), fb = getProjectedFee(b);
+          if (fa === null && fb === null) return 0;
+          if (fa === null) return 1;
+          if (fb === null) return -1;
+          return fb - fa;
+        }
+        if (state.sort === 'str_asc') return (a.str ?? 999) - (b.str ?? 999);
+        return 0;
+      });
+      return list;
+    }
+
+    function boardBadgeClass(b) {
+      if (b === 'IB') return 'bg-purple-50 text-purple-700 border-purple-200';
+      if (b === 'IGCSE') return 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200';
+      if (b === 'ICSE') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (b === 'CBSE') return 'bg-blue-50 text-blue-700 border-blue-200';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
+    }
+
+    function busBadgeHtml(status) {
+      if (status === 'kharadi') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Kharadi Bus</span>';
+      if (status === 'available') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Bus Avail.</span>';
+      return '<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-500 border border-slate-200">Unverified</span>';
+    }
+
+    function renderKpis(list) {
+      document.getElementById('kpiTotal').textContent = SCHOOLS.length;
+      document.getElementById('kpiCount').textContent = list.length;
+      document.getElementById('kpiDefence').textContent = list.filter(s => s.category === 'KV' || s.category === 'Defence').length;
+      document.getElementById('kpiBus').textContent = list.filter(s => s.busStatus !== 'unverified').length;
+      document.getElementById('kpiShortlist').textContent = state.shortlist.size;
+      document.getElementById('headerShortlistCount').textContent = state.shortlist.size;
+      document.getElementById('headerCompareCount').textContent = state.compare.size;
+
+      const fees = list.map(getProjectedFee).filter(f => f !== null).sort((a, b) => a - b);
+      if (fees.length > 0) {
+        const mid = Math.floor(fees.length / 2);
+        const median = fees.length % 2 !== 0 ? fees[mid] : (fees[mid - 1] + fees[mid]) / 2;
+        document.getElementById('kpiMedian').textContent = formatLakhs(median);
+      } else {
+        document.getElementById('kpiMedian').textContent = '—';
+      }
+      document.getElementById('kpiEscalationLabel').textContent = state.escalation === 0 ? 'Published base' : `+${state.escalation}% (KVs exempt)`;
+    }
+
+    function renderDirectory(list) {
+      const emptyEl = document.getElementById('emptyState');
+      const cardsEl = document.getElementById('cardsContainer');
+      const tableWrap = document.getElementById('tableContainer');
+      const tableBody = document.getElementById('tableBody');
+
+      if (list.length === 0) {
+        emptyEl.classList.remove('hidden');
+        cardsEl.classList.add('hidden');
+        tableWrap.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      if (state.viewMode === 'cards') {
+        cardsEl.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+        cardsEl.innerHTML = list.map(s => {
+          const proj = getProjectedFee(s);
+          const isStar = state.shortlist.has(s.id);
+          const isCmp = state.compare.has(s.id);
+          const catBadge = s.category === 'KV'
+            ? '<span class="px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">KV</span>'
+            : s.category === 'Defence'
+              ? '<span class="px-1.5 py-0.5 rounded bg-teal-700 text-white text-[10px] font-bold">Defence</span>'
+              : '';
+          const boardsHtml = s.boards.map(b => `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${boardBadgeClass(b)}">${b}</span>`).join('');
+          const ratingCls = s.rating >= 4.2 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : s.rating >= 3.5 ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-rose-700 bg-rose-50 border-rose-200';
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 shadow-sm hover:shadow-md transition p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1 mb-1.5">
+                      ${catBadge}${boardsHtml}
+                      <span class="text-[11px] font-semibold text-slate-500 ml-0.5">${s.distance.toFixed(1)} km</span>
+                      <span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${ratingCls}">★ ${s.rating.toFixed(1)}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 leading-snug">${s.name}</h3>
+                    <a href="${getMapUrl(s)}" target="_blank" rel="noopener noreferrer" title="Open exact location in Google Maps" class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-indigo-700 truncate max-w-full mt-0.5 group">
+                      <i data-lucide="map-pin" class="w-3 h-3 text-rose-500 shrink-0"></i>
+                      <span class="truncate group-hover:underline">${s.location} · ${s.locality}</span>
+                    </a>
+                  </div>
+                  <button data-star="${s.id}" type="button" title="Shortlist" class="p-1.5 rounded-lg hover:bg-slate-100 shrink-0">
+                    <i data-lucide="star" class="w-4 h-4 ${isStar ? 'text-amber-500 fill-amber-400' : 'text-slate-300'}"></i>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <div>
+                    <div class="text-[10px] font-semibold uppercase text-slate-400">${s.category === 'KV' || s.feeLocked ? 'Annual Fee' : (state.escalation > 0 ? 'Est. 2028–29 / yr' : 'Annual Fee')}</div>
+                    <div class="text-sm font-bold text-slate-900 mt-0.5">${proj !== null ? formatINR(proj) : 'Enquire'}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${s.admissionBadge}</div>
+                  </div>
+                  <div>
+                    <div class="text-[10px] font-semibold uppercase text-slate-400">STR &amp; Bus</div>
+                    <div class="text-xs font-semibold text-slate-700 mt-0.5">STR: ${s.strText}</div>
+                    <div class="mt-1">${busBadgeHtml(s.busStatus)}</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1 mt-2">
+                  ${(COLLECTIVE_REVIEWS[s.id]?.redditUrl) ? '<span class="px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 text-[9px] font-bold">r/pune</span>' : ''}
+                  ${(COLLECTIVE_REVIEWS[s.id]?.mpdUrl) ? '<span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 text-[9px] font-bold">Official Record</span>' : ''}
+                  <span class="text-[10px] text-slate-400 truncate">${(COLLECTIVE_REVIEWS[s.id]?.portals || s.ratingSource).split('·')[0].trim()}</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1 line-clamp-2 leading-relaxed">${(COLLECTIVE_REVIEWS[s.id]?.reddit && !COLLECTIVE_REVIEWS[s.id].reddit.startsWith('No ')) ? '<strong class="text-orange-700">r/pune:</strong> ' + COLLECTIVE_REVIEWS[s.id].reddit : '<strong class="text-slate-800">Summary:</strong> ' + s.reviewPros}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 cursor-pointer select-none">
+                    <input data-cmp="${s.id}" type="checkbox" ${isCmp ? 'checked' : ''} class="rounded border-slate-300 text-indigo-600" />
+                    Cmp
+                  </label>
+                  <a href="${s.website}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-indigo-700">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i> Site
+                  </a>
+                  <a href="${getMapUrl(s)}" target="_blank" rel="noopener noreferrer" title="Open in Google Maps" class="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:text-rose-800">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Map
+                  </a>
+                </div>
+                <button data-open="${s.id}" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                  Fees, Rules &amp; Reviews <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        cardsEl.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+        tableBody.innerHTML = list.map(s => {
+          const proj = getProjectedFee(s);
+          const isStar = state.shortlist.has(s.id);
+          const isCmp = state.compare.has(s.id);
+          return `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-2">
+                  <button data-star="${s.id}" type="button"><i data-lucide="star" class="w-4 h-4 ${isStar ? 'text-amber-500 fill-amber-400' : 'text-slate-300'}"></i></button>
+                  <input data-cmp="${s.id}" type="checkbox" ${isCmp ? 'checked' : ''} class="rounded border-slate-300 text-indigo-600" />
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-900">${s.name}</div>
+                <a href="${getMapUrl(s)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-rose-600">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-rose-500"></i> ${s.location} · ${s.locality}
+                </a>
+              </td>
+              <td class="py-2.5 px-2 whitespace-nowrap text-xs font-medium">${s.distance.toFixed(1)} km</td>
+              <td class="py-2.5 px-2 whitespace-nowrap">${s.boards.map(b => `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${boardBadgeClass(b)} mr-1">${b}</span>`).join('')}</td>
+              <td class="py-2.5 px-2 whitespace-nowrap text-xs text-slate-700">${s.admissionBadge}</td>
+              <td class="py-2.5 px-2 text-right whitespace-nowrap font-bold text-slate-900">${proj !== null ? formatINR(proj) : 'Enquire'}</td>
+              <td class="py-2.5 px-2 text-center whitespace-nowrap text-xs font-bold text-emerald-700">★ ${s.rating.toFixed(1)}</td>
+              <td class="py-2.5 px-2 whitespace-nowrap">${busBadgeHtml(s.busStatus)}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+                <a href="${getMapUrl(s)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-medium">Map</a>
+                <a href="${s.website}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium">Site</a>
+                <button data-open="${s.id}" type="button" class="px-2 py-1 rounded bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold">Details</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    let scatterChartInst = null, boardChartInst = null, barChartInst = null;
+    function renderCharts(list) {
+      if (typeof Chart === 'undefined') return;
+      const colors = { CBSE: '#2563eb', ICSE: '#059669', IB: '#7c3aed', IGCSE: '#c026d3', SSC: '#d97706' };
+
+      const scMap = {};
+      list.forEach(s => {
+        const fee = getProjectedFee(s);
+        if (fee === null) return;
+        const p = s.boards[0] || 'CBSE';
+        if (!scMap[p]) scMap[p] = { label: p, data: [], backgroundColor: (colors[p] || '#64748b') + 'cc', pointRadius: 7 };
+        scMap[p].data.push({ x: s.distance, y: +(fee / 100000).toFixed(2), schoolName: s.name });
+      });
+      if (scatterChartInst) scatterChartInst.destroy();
+      scatterChartInst = new Chart(document.getElementById('scatterChart'), {
+        type: 'scatter',
+        data: { datasets: Object.values(scMap) },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { tooltip: { callbacks: { label: c => `${c.raw.schoolName}: ₹${c.raw.y}L/yr · ${c.raw.x} km` } } },
+          scales: { x: { title: { display: true, text: 'Distance from Majestique Evolvus (km)' }, min: 0, max: Math.max(10, Math.ceil((list.reduce((m, s) => Math.max(m, s.distance), 10) + 1))) }, y: { title: { display: true, text: 'Annual Fee (₹ Lakhs)' }, beginAtZero: true } }
+        }
+      });
+
+      const bCounts = {};
+      list.forEach(s => { const p = s.boards[0] || 'CBSE'; bCounts[p] = (bCounts[p] || 0) + 1; });
+      const bLabels = Object.keys(bCounts);
+      if (boardChartInst) boardChartInst.destroy();
+      boardChartInst = new Chart(document.getElementById('boardChart'), {
+        type: 'doughnut',
+        data: { labels: bLabels, datasets: [{ data: bLabels.map(l => bCounts[l]), backgroundColor: bLabels.map(l => colors[l] || '#64748b') }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+
+      const bItems = list.map(s => ({ name: s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name, fee: getProjectedFee(s), board: s.boards[0] }))
+        .filter(x => x.fee !== null).sort((a, b) => a.fee - b.fee).slice(0, 25);
+      if (barChartInst) barChartInst.destroy();
+      barChartInst = new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: { labels: bItems.map(x => x.name), datasets: [{ data: bItems.map(x => x.fee), backgroundColor: bItems.map(x => colors[x.board] || '#4f46e5'), borderRadius: 6 }] },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => formatINR(c.raw) + '/yr' } } },
+          scales: { x: { ticks: { callback: v => formatLakhs(v) } } }
+        }
+      });
+    }
+
+    function renderCompare() {
+      const emptyEl = document.getElementById('compareEmpty');
+      const wrapEl = document.getElementById('compareTableWrap');
+      const tbl = document.getElementById('compareTable');
+      const items = Array.from(state.compare).map(id => SCHOOLS.find(s => s.id === id)).filter(Boolean);
+      if (items.length === 0) { emptyEl.classList.remove('hidden'); wrapEl.classList.add('hidden'); return; }
+      emptyEl.classList.add('hidden'); wrapEl.classList.remove('hidden');
+
+      const head = items.map(s => `
+        <th class="p-3.5 bg-slate-50 border-b border-l border-slate-200 align-top">
+          <div class="flex items-start justify-between gap-2">
+            <div><div class="text-sm font-bold text-slate-900">${s.name}</div><div class="text-xs font-normal text-slate-500">${s.location} · ${s.distance.toFixed(1)} km</div></div>
+            <button data-cmp-remove="${s.id}" type="button" class="text-slate-400 hover:text-rose-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        </th>
+      `).join('');
+
+      const row = (lbl, fn) => `<tr class="border-b border-slate-100"><td class="p-3 text-xs font-bold text-slate-600 bg-slate-50/70 w-36 align-top">${lbl}</td>${items.map(s => `<td class="p-3 text-xs text-slate-700 border-l border-slate-100 align-top">${fn(s)}</td>`).join('')}</tr>`;
+      tbl.innerHTML = `<thead><tr><th class="p-3.5 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">Attribute</th>${head}</tr></thead><tbody>
+        ${row('Website', s => `<a href="${s.website}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-semibold hover:underline">Open Official Site ↗</a>`)}
+        ${row('Board / Type', s => `${s.boards.join(', ')} (${s.category})`)}
+        ${row('Annual Fee (Proj.)', s => { const p = getProjectedFee(s); return p !== null ? `<strong class="text-indigo-700">${formatINR(p)}/yr</strong>` : 'Enquire'; })}
+        ${row('All-Class Progression', s => s.feeProgression.map(r => `<div><strong>${r[0]}:</strong> ${r[1]}</div>`).join(''))}
+        ${row('Admission Criteria', s => `<strong>${s.admissionBadge}</strong><div class="mt-1">${s.admissionCriteria}</div>`)}
+        ${row('Parent Rating', s => `<strong>★ ${s.rating.toFixed(1)}</strong> (${s.ratingSource})`)}
+        ${row('Parent Praise', s => `<span class="text-emerald-800">${s.reviewPros}</span>`)}
+        ${row('Red Flags / Cons', s => `<span class="text-rose-800">${s.reviewCons}</span>`)}
+        ${row('Bus / STR', s => `STR: ${s.strText} · ${s.busText}`)}
+      </tbody>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openModal(id) {
+      const s = SCHOOLS.find(x => x.id === id);
+      if (!s) return;
+      state.activeModalId = id;
+      document.getElementById('modalCorridor').textContent = `${s.location} · ${s.category} · ${s.distance.toFixed(1)} km from Majestique Evolvus`;
+      document.getElementById('modalTitle').textContent = s.name;
+      document.getElementById('modalSub').textContent = `${s.locality} · ${s.boards.join(', ')} · ★ ${s.rating.toFixed(1)} (${s.ratingSource})`;
+      document.getElementById('modalWebsiteBtn').href = s.website;
+      document.getElementById('modalMapBtn').href = getMapUrl(s);
+
+      const proj = getProjectedFee(s);
+      const firstYr = getProjectedFirstYear(s);
+      const progRows = s.feeProgression.map(([k, v]) => `<tr class="border-b border-slate-100 last:border-0"><td class="py-1.5 pr-3 text-xs font-medium text-slate-600">${k}</td><td class="py-1.5 text-xs font-semibold text-slate-900 text-right">${v}</td></tr>`).join('');
+      const brkRows = s.breakdown.map(([k, v]) => `<tr class="border-b border-slate-100 last:border-0"><td class="py-1.5 pr-3 text-xs font-medium text-slate-600">${k}</td><td class="py-1.5 text-xs font-semibold text-slate-900 text-right">${v}</td></tr>`).join('');
+      const srcHtml = s.sources.map(src => `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-medium text-slate-700 hover:text-indigo-700 border border-slate-200">${src.label} <i data-lucide="external-link" class="w-3 h-3"></i></a>`).join('');
+
+      document.getElementById('modalContent').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
+            <div class="text-[11px] font-semibold text-indigo-700 uppercase">Projected 2028–29 / yr</div>
+            <div class="text-xl font-bold text-indigo-900 mt-0.5">${proj !== null ? formatINR(proj) : 'Enquire'}</div>
+            <div class="text-[11px] text-indigo-600 mt-0.5">Base (${s.feeYear}): ${s.annualFeeDisplay}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">1st-Year Total Est.</div>
+            <div class="text-xl font-bold text-slate-900 mt-0.5">${firstYr !== null ? formatINR(firstYr) : '—'}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Ref. deposit: ${s.refundableDeposit > 0 ? formatINR(s.refundableDeposit) : '—'}</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Google Maps Location &amp; Route</h3>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs text-slate-800 leading-snug">
+              <div class="font-semibold text-slate-900 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-rose-600 shrink-0"></i> ${s.locality}, Pune</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Area: ${s.location} · Approx. ${s.distance.toFixed(1)} km from Majestique Evolvus</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <a href="${getMapUrl(s)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 text-[11px] font-semibold">
+                <i data-lucide="external-link" class="w-3 h-3"></i> Open Pin
+              </a>
+              <a href="${getDirectionsUrl(s)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700 text-[11px] font-semibold">
+                <i data-lucide="navigation" class="w-3 h-3"></i> Directions
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Class 1 Admission Criteria &amp; Process</h3>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-800 leading-relaxed">
+            <span class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-[10px] font-bold mb-1.5">${s.admissionBadge}</span><br/>
+            ${s.admissionCriteria}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Collective Multi-Source Reviews &amp; Official Records</h3>
+          ${(() => {
+            const cr = COLLECTIVE_REVIEWS[s.id] || {};
+            const rLink = cr.redditUrl ? `<a href="${cr.redditUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 hover:underline mt-1">View r/pune thread <i data-lucide="external-link" class="w-3 h-3"></i></a>` : '';
+            const mLink = cr.mpdUrl ? `<a href="${cr.mpdUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700 hover:underline mt-1">Open Official Disclosure / Record <i data-lucide="external-link" class="w-3 h-3"></i></a>` : '';
+            const gRevUrl = getMapUrl(s);
+            return `
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-slate-800 leading-relaxed">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <strong class="text-orange-800">Reddit (r/pune) Unfiltered Feedback</strong>
+                    <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-semibold">${cr.redditUrl ? 'Thread Found' : 'No Thread'}</span>
+                  </div>
+                  <div>${cr.reddit || 'No r/pune mention found.'}</div>
+                  ${rLink}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed">
+                    <strong class="block text-emerald-800 mb-1">✓ Praise (${cr.portals || s.ratingSource})</strong>${s.reviewPros}
+                    <div class="mt-1.5"><a href="${gRevUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-800 hover:underline inline-flex items-center gap-1">Google Maps Reviews <i data-lucide="external-link" class="w-3 h-3"></i></a></div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed">
+                    <strong class="block text-rose-800 mb-1">⚠ 1–3★ Complaints &amp; Watchouts</strong>${cr.complaints || s.reviewCons}
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-slate-800 leading-relaxed">
+                  <strong class="block text-sky-900 mb-1">📋 Objective Official Records (Affiliation / Board Pass % / Staff)</strong>
+                  <div>${cr.official || 'Verify Mandatory Public Disclosure directly on school website.'}</div>
+                  ${mLink}
+                </div>
+              </div>
+            `;
+          })()}
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Future Expense View: All-Classes Fee Progression</h3>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-1"><table class="w-full">${progRows}</table></div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Class 1 Fee Breakdown</h3>
+          <div class="bg-white rounded-xl border border-slate-200 px-3.5 py-1"><table class="w-full">${brkRows}</table></div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Transport &amp; Overall Growth</h3>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1.5">
+            <div>${busBadgeHtml(s.busStatus)} <span class="ml-1">${s.busText}</span></div>
+            <div><strong class="text-slate-900">STR:</strong> ${s.strText} · ${s.highlights}</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Verified Sources</h3>
+          <div class="flex flex-wrap gap-2">${srcHtml}</div>
+        </div>
+      `;
+
+      syncModalButtons();
+      document.getElementById('detailModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncModalButtons() {
+      const id = state.activeModalId;
+      if (!id) return;
+      const isStar = state.shortlist.has(id);
+      const isCmp = state.compare.has(id);
+      document.getElementById('modalShortlistBtn').innerHTML = `<i data-lucide="star" class="w-3.5 h-3.5 ${isStar ? 'text-amber-500 fill-amber-400' : ''}"></i> ${isStar ? 'Shortlisted' : 'Shortlist'}`;
+      document.getElementById('modalCompareBtn').innerHTML = `<i data-lucide="columns-3" class="w-3.5 h-3.5"></i> ${isCmp ? 'Remove Compare' : 'Compare'}`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() { document.getElementById('detailModal').classList.add('hidden'); state.activeModalId = null; }
+    function toggleShortlist(id) {
+      if (state.shortlist.has(id)) { state.shortlist.delete(id); showToast('Removed from shortlist'); }
+      else { state.shortlist.add(id); showToast('Added to shortlist'); }
+      saveShortlist(); renderAll(); syncModalButtons();
+    }
+    function toggleCompare(id) {
+      if (state.compare.has(id)) { state.compare.delete(id); showToast('Removed from compare'); }
+      else {
+        if (state.compare.size >= 4) { showToast('Max 4 schools can be compared at once'); renderAll(); return; }
+        state.compare.add(id); showToast(`Added to compare (${state.compare.size}/4)`);
+      }
+      renderAll(); syncModalButtons();
+    }
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-indigo-400', active); btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-semibold', active); btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      document.getElementById('filterPanel').classList.toggle('hidden', !(tabName === 'directory' || tabName === 'analytics'));
+      renderAll();
+    }
+    function exportCsv() {
+      const list = getFilteredSchools();
+      const headers = ['School', 'Location', 'Exact Address / Locality', 'Google Maps Link', 'Category', 'Dist (km)', 'Boards', 'Official Website', 'Portal Ratings', 'Reddit (r/pune)', '1-3 Star Complaints', 'Objective Official Records', 'Disclosure Link', 'Admission Mode', 'Base Annual Fee', `Proj 2028-29 (+${state.escalation}%)`, 'Bus Status'];
+      const rows = list.map(s => { const cr = COLLECTIVE_REVIEWS[s.id] || {}; return [s.name, s.location, `${s.locality}, Pune`, getMapUrl(s), s.category, s.distance.toFixed(1), s.boards.join('/'), s.website, cr.portals || s.ratingSource, cr.reddit || '', cr.complaints || s.reviewCons, cr.official || '', cr.mpdUrl || '', s.admissionBadge, s.annualFee ?? '', getProjectedFee(s) ?? '', s.busStatus]; });
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'kharadi_class1_schools_2028_29_full.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      showToast(`Exported ${list.length} schools to CSV`);
+    }
+    function resetFilters() {
+      state.location = 'ALL'; state.search = ''; state.category = 'ALL'; state.admission = 'ALL';
+      state.bus = 'ALL'; state.sort = 'dist_asc'; state.maxBudget = 1500000; state.maxDist = 999;
+      state.escalation = 15; state.boards.clear(); state.tags.clear(); state.shortlistOnly = false; state.hideUnverifiedFee = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categorySelect').value = 'ALL';
+      document.getElementById('admissionSelect').value = 'ALL';
+      document.getElementById('busSelect').value = 'ALL';
+      document.getElementById('sortSelect').value = 'dist_asc';
+      document.getElementById('budgetRange').value = 1500000;
+      document.getElementById('budgetReadout').textContent = 'Any Fee';
+      document.getElementById('distanceRange').value = 30;
+      document.getElementById('distanceReadout').textContent = 'No limit (All)';
+      document.querySelectorAll('.dist-preset').forEach(b => b.classList.toggle('chip-active', b.dataset.distPreset === '999'));
+      document.getElementById('escalationSelect').value = '15';
+      document.getElementById('chkHideUnverifiedFee').checked = false;
+      document.getElementById('btnToggleShortlist').classList.remove('ring-2', 'ring-amber-400');
+      document.querySelectorAll('.board-chip').forEach(c => c.classList.toggle('chip-active', c.dataset.board === 'ALL'));
+      document.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('chip-active'));
+      renderLocationBar(); renderAll();
+    }
+    function renderAll() {
+      const list = getFilteredSchools();
+      renderKpis(list);
+      if (state.tab === 'directory') renderDirectory(list);
+      if (state.tab === 'analytics') renderCharts(list);
+      if (state.tab === 'compare') renderCompare();
+    }
+
+    // Event Wiring
+    document.getElementById('locationBar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-loc]');
+      if (!btn) return;
+      state.location = btn.dataset.loc;
+      renderLocationBar(); renderAll();
+    });
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+    document.getElementById('categorySelect').addEventListener('change', e => { state.category = e.target.value; renderAll(); });
+    document.getElementById('admissionSelect').addEventListener('change', e => { state.admission = e.target.value; renderAll(); });
+    document.getElementById('busSelect').addEventListener('change', e => { state.bus = e.target.value; renderAll(); });
+    document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+    document.getElementById('escalationSelect').addEventListener('change', e => { state.escalation = parseInt(e.target.value, 10) || 0; renderAll(); });
+    document.getElementById('chkHideUnverifiedFee').addEventListener('change', e => { state.hideUnverifiedFee = e.target.checked; renderAll(); });
+    document.getElementById('budgetRange').addEventListener('input', e => {
+      state.maxBudget = parseInt(e.target.value, 10);
+      document.getElementById('budgetReadout').textContent = state.maxBudget >= 1500000 ? 'Any Fee' : `Up to ${formatLakhs(state.maxBudget)}`;
+      renderAll();
+    });
+    function syncDistanceUI(val) {
+      const readout = document.getElementById('distanceReadout');
+      const slider = document.getElementById('distanceRange');
+      const header = document.getElementById('headerSubtitle');
+      if (val >= 999 || val >= 30) {
+        state.maxDist = 999;
+        slider.value = 30;
+        readout.textContent = 'No limit (All)';
+        if (header) header.textContent = 'Majestique Evolvus, Central Kharadi (near BNY) · Open Radius · AY 2028–29';
+      } else {
+        state.maxDist = val;
+        slider.value = val;
+        readout.textContent = `≤ ${val.toFixed(1)} km`;
+        if (header) header.textContent = `Majestique Evolvus, Central Kharadi (near BNY) · ≤ ${val.toFixed(1)} km Radius · AY 2028–29`;
+      }
+      document.querySelectorAll('.dist-preset').forEach(b => {
+        const p = parseFloat(b.dataset.distPreset);
+        b.classList.toggle('chip-active', (state.maxDist >= 999 && p >= 999) || (state.maxDist < 999 && p === state.maxDist));
+      });
+    }
+    document.getElementById('distanceRange').addEventListener('input', e => {
+      syncDistanceUI(parseFloat(e.target.value));
+      renderAll();
+    });
+    document.querySelectorAll('.dist-preset').forEach(btn => btn.addEventListener('click', () => {
+      syncDistanceUI(parseFloat(btn.dataset.distPreset));
+      renderAll();
+    }));
+    document.querySelectorAll('.board-chip').forEach(chip => chip.addEventListener('click', () => {
+      const b = chip.dataset.board;
+      if (b === 'ALL') { state.boards.clear(); }
+      else { if (state.boards.has(b)) state.boards.delete(b); else state.boards.add(b); }
+      document.querySelectorAll('.board-chip').forEach(c => {
+        c.classList.toggle('chip-active', c.dataset.board === 'ALL' ? state.boards.size === 0 : state.boards.has(c.dataset.board));
+      });
+      renderAll();
+    }));
+    document.querySelectorAll('.tag-chip').forEach(chip => chip.addEventListener('click', () => {
+      const t = chip.dataset.tag;
+      if (state.tags.has(t)) state.tags.delete(t); else state.tags.add(t);
+      chip.classList.toggle('chip-active', state.tags.has(t));
+      renderAll();
+    }));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('btnOpenCompareTab').addEventListener('click', () => switchTab('compare'));
+    document.getElementById('btnGoDirectory').addEventListener('click', () => switchTab('directory'));
+    document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
+    document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+    document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+    document.getElementById('btnToggleShortlist').addEventListener('click', () => {
+      state.shortlistOnly = !state.shortlistOnly;
+      document.getElementById('btnToggleShortlist').classList.toggle('ring-2', state.shortlistOnly);
+      document.getElementById('btnToggleShortlist').classList.toggle('ring-amber-400', state.shortlistOnly);
+      if (state.tab !== 'directory') switchTab('directory'); else renderAll();
+    });
+    document.getElementById('btnViewCards').addEventListener('click', () => {
+      state.viewMode = 'cards';
+      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md bg-slate-900 text-white font-medium text-xs';
+      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium text-xs';
+      renderAll();
+    });
+    document.getElementById('btnViewTable').addEventListener('click', () => {
+      state.viewMode = 'table';
+      document.getElementById('btnViewTable').className = 'px-2.5 py-1 rounded-md bg-slate-900 text-white font-medium text-xs';
+      document.getElementById('btnViewCards').className = 'px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium text-xs';
+      renderAll();
+    });
+    document.body.addEventListener('click', e => {
+      const openBtn = e.target.closest('[data-open]'); if (openBtn) { openModal(openBtn.dataset.open); return; }
+      const starBtn = e.target.closest('[data-star]'); if (starBtn) { toggleShortlist(starBtn.dataset.star); return; }
+      const rmCmp = e.target.closest('[data-cmp-remove]'); if (rmCmp) { toggleCompare(rmCmp.dataset.cmpRemove); return; }
+    });
+    document.body.addEventListener('change', e => { if (e.target.matches('[data-cmp]')) toggleCompare(e.target.dataset.cmp); });
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('detailOverlay').addEventListener('click', closeModal);
+    document.getElementById('modalShortlistBtn').addEventListener('click', () => { if (state.activeModalId) toggleShortlist(state.activeModalId); });
+    document.getElementById('modalCompareBtn').addEventListener('click', () => { if (state.activeModalId) toggleCompare(state.activeModalId); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    renderLocationBar();
+    renderAll();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
